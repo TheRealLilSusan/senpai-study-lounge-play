@@ -1,7 +1,7 @@
 // Girls' voices (VoxCPM2, locked Dec 19): every fixed line is pre-recorded in her own voice.
 // Clips live in packed files voices/<girl>-<n>.json ({line: base64 mp3}), listed in voices/packs.json.
 // Lines with no clip (lessons built from your slides, chat) use the PC voice server if it runs (offline copy),
-// else Aoi's base voice for every girl (owner, Dec 20).
+// else Aoi's base voice for every girl (owner, Dec 20). Off claude.ai there is no Aoi base voice, so those lines stay text-only.
 (() => {
   const LIVE = 'http://127.0.0.1:7861';
   const norm = (t) => String(t || '').replace(/[~*#_`]/g, '').replace(/\s+/g, ' ').trim();
@@ -107,6 +107,10 @@
       } catch (e) {}
       if (my !== seq) return;
     }
-    return sp(text); // Aoi's base voice
+    // Aoi's base voice is Claude's built-in voice, which only exists on claude.ai. Anywhere else (GitHub copy,
+    // offline file) the only stand-in is the browser's robot voice, so a line with no clip stays text-only there.
+    await Promise.race([capsReady, sleep(1500)]);
+    if (my !== seq) return;
+    if (typeof VOICE !== 'undefined' && VOICE) return sp(text);
   };
 })();
