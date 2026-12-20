@@ -1,0 +1,50 @@
+/* Senpai Study Lounge — study loop: boss quiz arena + XP tally on results (studyloop.js) */
+
+/* ---- boss arena (top of the board during a boss quiz) */
+.sl-arena{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:14px;background:linear-gradient(90deg,#2a1030,#4a1640);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,120,170,.35)}
+.sl-boss-name{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%}
+.sl-hp{position:relative;flex:1;height:18px;border-radius:999px;background:rgba(0,0,0,.45);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.sl-hp i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(180deg,#ff8a7a,#e8263f);transition:width .45s cubic-bezier(.3,1.3,.5,1)}
+.sl-hp b{position:relative;display:block;text-align:center;font-size:12px;line-height:18px;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.sl-hp.sl-hit{animation:slHit .45s ease-out}
+.sl-hp.sl-hit i{filter:brightness(1.8)}
+@keyframes slHit{0%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}100%{transform:none}}
+.sl-hearts{display:flex;gap:3px;font-size:20px;line-height:1;color:#ff4f7a;text-shadow:0 0 8px rgba(255,79,122,.6)}
+.sl-hearts .lost{color:rgba(255,255,255,.22);text-shadow:none}
+.sl-hearts .sl-pop{animation:slPop .55s ease-out}
+@keyframes slPop{0%{transform:scale(1.6);color:#ff4f7a}100%{transform:scale(1)}}
+.sl-boss .kq-pts{color:#c42565}
+.kq-flash.sl-crit{background:linear-gradient(180deg,#ffe07a,#ff9f1a)}
+.kq-flash.sl-crit b{text-shadow:0 2px 0 #c76b00}
+.sl-intro{justify-content:center;text-align:center}
+.sl-intro .kq-q{font-size:clamp(22px,2.4vw,34px);color:#c42565;animation:kqRight .6s cubic-bezier(.3,1.6,.5,1)}
+.sl-rules{font-weight:800;color:#6b7080}
+.sl-end.won b{font-size:clamp(34px,4vw,56px);color:#e89b00;text-shadow:0 3px 0 #ffe07a}
+.sl-end.lost b{font-size:clamp(28px,3.4vw,46px);color:#7a6a84}
+
+/* ---- lesson plan button */
+.sl-boss-btn{background:linear-gradient(180deg,#5a1d4c,#2a1030);color:#fff;border-color:#2a1030}
+.sl-boss-btn:not(:disabled):hover{filter:brightness(1.2)}
+.sl-boss-btn.won{background:linear-gradient(180deg,#ffd35a,#e89b00);color:#4a2a00;border-color:#e89b00}
+.sl-boss-btn:disabled{opacity:.45}
+
+/* ---- XP tally on the results card */
+.sl-xp{margin:-6px 0 16px;padding:10px 14px;border-radius:16px;background:linear-gradient(180deg,#fff8e6,#fff1cc);border:2px solid #ffd76a;text-align:left;animation:slXpIn .4s ease-out .7s both}
+@keyframes slXpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sl-xp-top{display:flex;align-items:baseline;justify-content:space-between}
+.sl-xp-k{font-weight:800;color:#b27600;letter-spacing:.08em}
+.sl-xp-n{font-size:26px;font-weight:800;color:#e08a00;font-variant-numeric:tabular-nums}
+.sl-xp.done .sl-xp-n{animation:slBump .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes slBump{50%{transform:scale(1.25)}}
+.sl-xp-parts{display:block;margin-top:-2px;font-weight:700;color:#a08550}
+.sl-rank{position:relative;display:flex;align-items:center;gap:10px;margin-top:8px}
+.sl-rank-lv{font-weight:800;font-size:13px;color:#7a5a20;white-space:nowrap}
+.sl-rank-lv b{display:inline-block;color:#e08a00}
+.sl-rank-bar{flex:1;height:10px;border-radius:999px;background:#f3e2b4;overflow:hidden}
+.sl-rank-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffcf4a,#ff9f1a);transition:width .5s ease-out}
+.sl-rank-up{position:absolute;right:0;top:-24px;font-weight:800;font-size:14px;color:#ff4f9a;opacity:0}
+.sl-xp.ranked .sl-rank-up{animation:slUp 1.6s ease-out forwards}
+.sl-xp.ranked .sl-rank-lv b{animation:slBump .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes slUp{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.15)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+
+@media (prefers-reduced-motion:reduce){.sl-hp.sl-hit,.sl-hearts .sl-pop,.sl-xp,.sl-xp.done .sl-xp-n,.sl-xp.ranked .sl-rank-lv b{animation:none!important}.sl-xp.ranked .sl-rank-up{animation:none;opacity:1}}

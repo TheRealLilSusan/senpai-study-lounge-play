@@ -1,0 +1,132 @@
+/* Sweep 1 (Kaito): pack art overlays + readable card text. Loads after gacha-fx.css. */
+/* 1. holo/glare were full rectangles over the transparent webp edges (the pale box): mask the body (their parent) with the pack art's own alpha */
+#pack .pk-body{-webkit-mask:url(../packs/pack-1.webp) 50% 100%/100% 117.65% no-repeat;mask:url(../packs/pack-1.webp) 50% 100%/100% 117.65% no-repeat}
+#pack .pk-n3 .pk-body{-webkit-mask-image:url(../packs/pack-3.webp);mask-image:url(../packs/pack-3.webp)}
+#pack .pk-n10 .pk-body{-webkit-mask-image:url(../packs/pack-10.webp);mask-image:url(../packs/pack-10.webp)}
+#pack .pk-art,#pack .pk-sun,#pack .pk-waves{display:none}
+
+/* 2. card text (upgrade phase 2, Dec 14): the outfit name is engraved into the frame's own metal nameplate.
+   Plate interior measured on cards/frame-*.webp: x 28%..71.7%, y 86%..90.4% of the card. No sticker, no glow. */
+#pack .pc-front{container-type:inline-size}
+#pack .pc-foot{position:absolute;left:28.4%;right:28.4%;top:85.7%;bottom:auto;height:5%;padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;z-index:3;
+  background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
+#pack .pk-card .pc-foot b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1;overflow:hidden;white-space:normal;max-width:100%;text-align:center;
+  font:700 clamp(6px,3.5cqw,13px)/1 Georgia,'Times New Roman',serif;font-variant:small-caps;letter-spacing:.05em;text-transform:none;text-decoration:none;
+  color:#4a2f0c;-webkit-text-fill-color:#4a2f0c!important;background:none!important;-webkit-background-clip:border-box!important;
+  text-shadow:0 1px 0 rgba(255,244,214,.75),0 -1px 0 rgba(60,32,0,.38)!important;filter:none!important;mix-blend-mode:multiply}
+/* R frame is silver: graphite letters */
+#pack .pk-card.r-R .pc-foot b{color:#2e2f38;-webkit-text-fill-color:#2e2f38!important;text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1px 0 rgba(0,0,0,.3)!important}
+/* long names: two tighter lines inside the same plate */
+#pack .pk-card .pc-foot b.long{-webkit-line-clamp:2;line-clamp:2;font-size:clamp(5px,2.6cqw,10px);line-height:1.02;letter-spacing:.02em}
+/* UR: a slow gold glint passes across the letters */
+#pack .pk-card.r-UR .pc-foot{overflow:hidden}
+#pack .pk-card.r-UR .pc-foot::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,250,220,.75) 50%,transparent 65%);background-size:260% 100%;
+  mix-blend-mode:soft-light;animation:ugGlint 4.5s ease-in-out 1s infinite;pointer-events:none}
+@keyframes ugGlint{0%{background-position:130% 0}45%,100%{background-position:-130% 0}}
+@media (prefers-reduced-motion:reduce){#pack .pk-card.r-UR .pc-foot::after{animation:none;display:none}}
+#pack .pc-foot small,#pack .pc-foot .pc-stars{display:none}
+/* rarity label and NEW/dupe tag sit on the frame above the plate, never on it */
+#pack .pk-card .pc-rar{display:block;position:absolute;left:9%;top:auto;bottom:calc(16.5% + 3px);translate:none;z-index:3;padding:1px 6px;border-radius:6px;border:1px solid var(--rc);
+  background:rgba(14,8,30,.9)!important;color:#fff;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:0;-webkit-background-clip:border-box!important;filter:none!important;animation:none!important;
+  font:800 clamp(7px,5.6cqw,10px)/1.3 'M PLUS Rounded 1c',system-ui,sans-serif;font-style:normal;letter-spacing:.04em}
+#pack .pk-card .pc-front::after{display:none!important}
+#pack .pc-tag{position:absolute;right:9%;bottom:calc(16.5% + 3px);z-index:3;padding:1px 6px;border-radius:6px;background:rgba(14,8,30,.9);border:1px solid rgba(255,255,255,.6);color:#fff;font:800 clamp(7px,5.6cqw,10px)/1.3 'M PLUS Rounded 1c',system-ui,sans-serif;white-space:nowrap}
+
+/* 3. crystal shards chip on the HUD (upgrade phase 4): ice blue, separate from duplicate shards */
+.cry-cap{gap:5px;padding:0 10px 0 6px;border-color:#9fdcff}
+.cry-cap small{font-size:11px;color:var(--ink2);font-weight:700;margin-left:-3px}
+.cry-gem{width:18px;height:20px;display:inline-block;background:linear-gradient(160deg,#ffffff 0%,#bff3ff 30%,#57c3ff 65%,#2b7fd6 100%);clip-path:polygon(50% 0,92% 30%,78% 100%,22% 100%,8% 30%);filter:drop-shadow(0 0 3px rgba(120,210,255,.8))}
+.cry-cap.ready{border-color:#57c3ff;box-shadow:0 0 0 3px rgba(87,195,255,.35),0 8px 16px rgba(50,10,45,.2);animation:cryPulse 1.8s ease-in-out infinite}
+@keyframes cryPulse{50%{box-shadow:0 0 0 6px rgba(87,195,255,.18),0 8px 16px rgba(50,10,45,.2)}}
+@media (prefers-reduced-motion:reduce){.cry-cap.ready{animation:none}}
+@media (max-width:700px){.cry-cap small{display:none}}
+
+/* 4. banner polaroids (upgrade phase 5): torn corner on a card that carries a piece, the 2x2 jigsaw in the scrapbook */
+#pack .pc-frag{position:absolute;right:6%;top:4%;z-index:4;width:22%;aspect-ratio:1;background:linear-gradient(135deg,#fffdf6 0 62%,#e9e0cc 62% 100%);
+  clip-path:polygon(0 0,100% 0,100% 100%,78% 84%,62% 96%,44% 80%,26% 92%,10% 74%,0 82%);box-shadow:0 2px 6px rgba(0,0,0,.35);transform:rotate(8deg) scale(0);opacity:0}
+#pack .pk-card.flip .pc-frag{animation:fragIn .5s cubic-bezier(.2,1.6,.4,1) .7s forwards}
+#pack .pc-frag::after{content:'♡';position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(6px,4.5cqw,11px)/1 'M PLUS Rounded 1c',sans-serif;color:#b33a6a}
+@keyframes fragIn{to{transform:rotate(8deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){#pack .pk-card.flip .pc-frag{animation:none;transform:rotate(8deg);opacity:1}}
+.pola-jig .pj-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;padding:3px;background:#efe7d6}
+.pola-jig .pj{background:repeating-linear-gradient(45deg,#d9d2c4 0 6px,#cfc7b8 6px 12px);clip-path:polygon(0 4%,8% 0,30% 5%,55% 0,80% 4%,100% 0,97% 30%,100% 60%,96% 100%,60% 96%,30% 100%,0 96%,4% 60%,0 30%)}
+.pola-jig .pj.got{background:linear-gradient(135deg,#ffd6e7,#c9e8ff);box-shadow:inset 0 0 0 2px #fff}
+#photoDrop .pola-join{display:none}
+
+/* 5. cheat sheet on the whiteboard (upgrade phase 6) */
+.lx-cheat{columns:2 260px;column-gap:28px;font-size:clamp(14px,1.25vw,19px);line-height:1.35}
+.lx-cheat section{break-inside:avoid;margin-bottom:14px}
+.lx-cheat h4{margin:0 0 6px;color:#c42565;font-size:1.05em}
+.lx-cheat p{margin:0 0 6px}
+.lx-cheat b{color:#2a2a3a}
+.bond-jig .pj-grid{grid-template-columns:1fr 1fr 1fr}.bond-jig .ph{aspect-ratio:3/2}.bond-jig .ph img{width:100%;height:100%;object-fit:cover}
+/* ---- scrapbook book (Dec 16): CSS 3D leaves, js/story.js BK */
+.bk-modal{background:radial-gradient(ellipse at 50% 45%,rgba(70,30,60,.72),rgba(14,6,20,.92))}
+.bk-wrap{width:min(1180px,96vw);display:flex;flex-direction:column;align-items:center;gap:10px}
+.bk-top{width:100%;display:flex;align-items:center;gap:12px;color:#fff}
+.bk-top h2{margin:0;font-size:22px;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.bk-top .x{margin-left:4px}
+.bk-toc{flex:1;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0;padding:0;background:none}
+.bk-toc button{padding:5px 11px;border-radius:99px;border:0;background:rgba(255,255,255,.14);color:#fff;font:700 13px/1.2 inherit;cursor:pointer;position:relative;transition:background .2s}
+.bk-toc button:hover{background:rgba(255,255,255,.26)}.bk-toc button.on{background:#fff;color:#c42565}
+.bk-stage{display:flex;align-items:center;gap:14px}
+.bk-nav{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:30px;line-height:1;cursor:pointer;transition:background .2s,opacity .2s}
+.bk-nav:hover{background:rgba(255,255,255,.3)}.bk-nav:disabled{opacity:.25;cursor:default}
+.book{--w:min(1040px,84vw);--h:calc(var(--w) * .6);position:relative;width:var(--w);height:var(--h);perspective:4200px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.8,.3,1);user-select:none;touch-action:none}
+.book.closed{transform:translateX(-25%)}
+.book::before{content:'';position:absolute;inset:-8px -10px -12px;border-radius:10px;background:linear-gradient(90deg,#7a3b55,#8f4864 49%,#5a2a40 50%,#8f4864 51%,#7a3b55);box-shadow:0 30px 60px rgba(0,0,0,.55);transition:clip-path .7s cubic-bezier(.3,.8,.3,1);clip-path:inset(0 0 0 0);transform:translateZ(-4px);pointer-events:none}
+.book.closed::before{clip-path:inset(0 0 0 50%)}
+.bk-modal.bk-in .book{animation:bkIn .45s cubic-bezier(.2,.9,.3,1)}
+.bk-modal.bk-out .book{animation:bkOut .3s ease-in forwards}
+@keyframes bkIn{from{opacity:0;translate:0 60px;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+@keyframes bkOut{to{opacity:0;translate:0 50px;scale:.92}}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.leaf .bk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fbf4e8;color:var(--ink)}
+.leaf .front{border-radius:0 6px 6px 0;background:linear-gradient(90deg,#e9dfcf 0,#f7efe2 4%,#fbf4e8 12%)}
+.leaf .back{transform:rotateY(180deg);border-radius:6px 0 0 6px;background:linear-gradient(270deg,#e9dfcf 0,#f7efe2 4%,#fbf4e8 12%)}
+.leaf .bk-face::after{content:'';position:absolute;inset:0;pointer-events:none}
+.leaf .front::after{background:linear-gradient(90deg,rgba(40,20,30,var(--f,0)) 0,rgba(40,20,30,calc(var(--f,0) * .6)) 60%,rgba(255,255,255,calc(var(--g,0) * .25)) 92%,rgba(40,20,30,calc(var(--f,0) * .8)))}
+.leaf .back::after{background:linear-gradient(270deg,rgba(40,20,30,var(--b,0)) 0,rgba(40,20,30,calc(var(--b,0) * .6)) 60%,rgba(255,255,255,calc(var(--g,0) * .25)) 92%,rgba(40,20,30,calc(var(--b,0) * .8)))}
+.leaf:not(.turning) .bk-face::after{background:none}
+.leaf .front.cover{background:linear-gradient(135deg,#d9577f,#b13a66 60%,#8d2a52);border-radius:4px 10px 10px 4px;box-shadow:inset 6px 0 10px rgba(0,0,0,.25)}
+.bk-cast{position:absolute;top:0;bottom:0;left:50%;width:50%;pointer-events:none;opacity:0;z-index:400;background:linear-gradient(90deg,rgba(30,10,20,.45),transparent 70%)}
+.bk-cast.left{left:0;background:linear-gradient(270deg,rgba(30,10,20,.45),transparent 70%)}
+.bk-cover{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;position:relative}
+.bk-cover b{font:800 44px/1.1 'M PLUS Rounded 1c',sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+.bk-cover small{font:700 17px Kalam,cursive;opacity:.9}.bk-cover .bk-heart{font-size:54px;opacity:.9}
+.bk-cover em{position:absolute;bottom:20px;font:600 13px inherit;opacity:.75;font-style:normal}
+.bk-cover .bk-tape{position:absolute;top:22px;right:-14px;width:110px;height:28px;background:rgba(255,233,160,.85);transform:rotate(35deg)}
+.bk-pg{position:relative;height:100%;padding:22px 26px 30px;display:flex;flex-direction:column;gap:10px;background-image:repeating-linear-gradient(transparent 0 27px,rgba(196,37,101,.07) 27px 28px)}
+.bk-pg h3{margin:0;font:800 22px/1.2 'M PLUS Rounded 1c',sans-serif;color:#c42565;display:flex;align-items:baseline;gap:10px}
+.bk-pg h3 small{font:700 13px inherit;color:var(--ink2)}
+.bk-num{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:700 12px Kalam,cursive;color:var(--ink2)}
+.bk-toc-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.bk-toc-list button{width:100%;display:flex;align-items:baseline;gap:6px;border:0;background:none;padding:3px 4px;font:600 14px/1.25 Kalam,cursive;color:var(--ink);cursor:pointer;border-radius:4px}
+.bk-toc-list button:hover{background:rgba(196,37,101,.08);color:#c42565}
+.bk-toc-list i{flex:1;border-bottom:2px dotted #d8c3b0}
+.bk-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr;gap:14px 14px;align-items:start}
+.book .polaroid{padding:6px 6px 8px;--r:-2deg}
+.book .polaroid:nth-child(2){--r:1.6deg}.book .polaroid:nth-child(3){--r:-.8deg}
+.book .polaroid .ph{aspect-ratio:4/3}
+.book .polaroid figcaption{padding-top:5px}.book .polaroid figcaption b{font-size:14px}.book .polaroid figcaption span{font-size:11.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book .polaroid.wide{grid-column:1/-1;width:78%;justify-self:center;--r:-.6deg}
+.book .polaroid.wide .ph{aspect-ratio:16/9}
+.book .polaroid .ph-dev{font-size:11px;padding:6px;text-align:center}
+.book .polaroid:hover{transform:rotate(var(--r)) scale(1.03)}
+.bk-big .bk-frame{margin:auto 0;padding:10px 10px 12px;background:#fff;border-radius:4px;box-shadow:0 2px 4px rgba(60,30,40,.12),0 14px 30px rgba(60,30,40,.22);transform:rotate(-1deg);position:relative}
+.bk-big .bk-frame.done{cursor:zoom-in}
+.bk-big .bk-frame .tape{position:absolute;left:50%;top:-12px;width:90px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,214,234,.8);z-index:2}
+.bk-big figcaption{padding:8px 2px 0;font:600 15px/1.3 Kalam,cursive;color:var(--ink)}
+.bk-photo{display:block;overflow:hidden;border-radius:2px;background:#2a1830}.bk-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.bk-jig{display:grid;gap:0;background:repeating-linear-gradient(45deg,#efe6d6 0 8px,#e6dccb 8px 16px);border-radius:2px;outline:2px dashed #d9c8b2;outline-offset:-2px}
+.bk-jig i{position:relative;display:block}
+.bk-jig i.gap{border:1.5px dashed #d2bfa8;margin:3px}
+.bk-jig i.got{background-repeat:no-repeat;transform:rotate(var(--r));box-shadow:0 2px 5px rgba(60,30,40,.25);margin:4px;outline:3px solid #fff;outline-offset:-1px;animation:bkPiece .4s ease-out}
+.bk-jig .tp{position:absolute;width:34px;height:13px;background:rgba(255,233,160,.85);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bk-jig .tp.a{top:-6px;left:-10px;transform:rotate(-38deg)}.bk-jig .tp.b{bottom:-6px;right:-10px;transform:rotate(-38deg)}
+@keyframes bkPiece{from{opacity:0}}
+.bk-end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;font-family:Kalam,cursive}
+.bk-end b{font-size:22px;color:#c42565}.bk-end span{color:var(--ink2)}
+
+.bond-jig .pj.new{animation:pjNew .9s .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pjNew{0%{opacity:0;transform:translate(-30px,-40px) rotate(-14deg) scale(1.4);filter:brightness(1.6)}70%{opacity:1;filter:brightness(1.2)}100%{opacity:1;transform:none;filter:none}}

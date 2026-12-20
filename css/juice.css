@@ -1,0 +1,59 @@
+/* juice.css: game feel (js/juice.js). Transform/opacity only; shakes use the individual `translate` property so they
+   compose with each element's own transform. Everything that moves is off for reduced motion. */
+
+/* ---------------------------------------------------------------- screen shake */
+body.jz-shake1 #stage,body.jz-shake1 #hud,body.jz-shake1 #console{animation:jzShake1 .32s cubic-bezier(.36,.07,.19,.97) both}
+body.jz-shake2 #stage,body.jz-shake2 #hud,body.jz-shake2 #topRight,body.jz-shake2 #console,body.jz-shake2 #levelUp{animation:jzShake2 .42s cubic-bezier(.36,.07,.19,.97) both}
+body.jz-shake3 #stage,body.jz-shake3 #hud,body.jz-shake3 #topRight,body.jz-shake3 #console,body.jz-shake3 #results,body.jz-shake3 #pack{animation:jzShake3 .66s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes jzShake1{0%,100%{translate:0 0}25%{translate:-3px 1px}50%{translate:3px -1px}75%{translate:-1px 1px}}
+@keyframes jzShake2{0%,100%{translate:0 0}15%{translate:-7px 3px}30%{translate:6px -4px}45%{translate:-5px 2px}60%{translate:4px -2px}75%{translate:-2px 1px}90%{translate:1px 0}}
+@keyframes jzShake3{0%,100%{translate:0 0}10%{translate:-12px 5px}20%{translate:11px -7px}30%{translate:-10px 4px}40%{translate:9px -5px}50%{translate:-7px 3px}60%{translate:6px -3px}70%{translate:-4px 2px}80%{translate:3px -1px}90%{translate:-1px 0}}
+
+/* ---------------------------------------------------------------- particle burst */
+.jz-burst{position:fixed;z-index:80;width:0;height:0;pointer-events:none}
+.jz-burst i{position:absolute;left:0;top:0;border-radius:50%;box-shadow:0 0 6px rgba(255,255,255,.9);will-change:transform,opacity}
+.jz-burst i.st{border-radius:2px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.jz-burst b{position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 18px rgba(255,180,220,.9),inset 0 0 12px rgba(255,180,220,.7);transform:translate(-50%,-50%) scale(.1);opacity:1;animation:jzRing .5s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes jzRing{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+/* ---------------------------------------------------------------- combo meter: under the bond card */
+.jz-combo{--jc:#ff4f9a;position:absolute;left:6px;top:calc(100% + 8px);display:flex;align-items:baseline;gap:3px;padding:4px 12px 9px 10px;border-radius:14px;background:linear-gradient(180deg,#fff,#fff4f9);border:3px solid var(--jc);box-shadow:0 4px 0 rgba(209,47,120,.18),0 10px 22px rgba(50,10,45,.22);font-family:'M PLUS Rounded 1c',sans-serif;color:var(--jc);pointer-events:none;opacity:0;transform:translateY(-8px) scale(.9);transform-origin:left top;transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.jz-combo.on{opacity:1;transform:none}
+.jz-combo .jc-x{font-weight:800;font-size:15px}
+.jz-combo .jc-n{font-weight:900;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 rgba(0,0,0,.08)}
+.jz-combo .jc-l{font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7a5a6c}
+.jz-combo .jc-bar{position:absolute;left:10px;right:10px;bottom:4px;height:4px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden}
+.jz-combo .jc-bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--jc);transition:width .3s ease}
+.jz-combo .jc-word{position:absolute;left:100%;top:50%;margin-left:8px;white-space:nowrap;font-style:normal;font-weight:900;font-size:18px;color:var(--jc);-webkit-text-stroke:4px #fff;paint-order:stroke fill;opacity:0;transform:translateY(-50%) scale(.6)}
+.jz-combo .jc-word.pop{animation:jzWord 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes jzWord{0%{opacity:0;transform:translateY(-50%) scale(.4) rotate(-8deg)}18%{opacity:1;transform:translateY(-50%) scale(1.15) rotate(3deg)}30%{transform:translateY(-50%) scale(1) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translateY(-80%) scale(1)}}
+.jz-combo.bump .jc-n{animation:jzBump .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes jzBump{0%{transform:scale(1.6)}100%{transform:scale(1)}}
+.jz-combo[data-tier="1"]{--jc:#2fb8e6}
+.jz-combo[data-tier="2"]{--jc:#b25cff}
+.jz-combo[data-tier="3"]{--jc:#ff7a1a}
+.jz-combo[data-tier="4"]{--jc:#ff3b5c}
+.jz-combo[data-tier="5"]{--jc:#e0a400}
+.jz-combo[data-tier="3"] .jc-x::before,.jz-combo[data-tier="4"] .jc-x::before,.jz-combo[data-tier="5"] .jc-x::before{content:'';position:absolute;left:-6px;top:-14px;width:22px;height:26px;background:var(--jc);clip-path:path('M11 0C14 6 21 10 21 17a10 9 0 0 1-20 0C1 12 5 9 6 5c1 3 3 4 4 4C10 6 10 3 11 0z');animation:jzFlame .5s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes jzFlame{from{transform:scaleY(.9) rotate(-4deg)}to{transform:scaleY(1.08) rotate(4deg)}}
+.jz-combo.broke{animation:jzBroke .6s ease forwards}
+@keyframes jzBroke{0%{transform:none;opacity:1}20%{transform:translateX(-5px) rotate(-3deg)}40%{transform:translateX(5px) rotate(2deg);filter:grayscale(1)}100%{transform:translateY(10px) rotate(4deg) scale(.9);opacity:0;filter:grayscale(1)}}
+
+/* ---------------------------------------------------------------- click to continue: a soft ripple in the dialogue box */
+#dlg .jz-tap{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(255,140,192,.45);pointer-events:none;animation:jzTap .45s ease-out forwards}
+@keyframes jzTap{to{transform:scale(6);opacity:0}}
+
+/* ---------------------------------------------------------------- scene transitions: a soft pink iris instead of a flat fade
+   (core.js transition()/loadScene still add .on and wait ~420ms; the wipe finishes inside that time) */
+#fade{background:radial-gradient(circle at 50% 55%,#fff6fa 0 35%,#ffd9ea 70%,#ffc2dc);clip-path:circle(0% at 50% 55%);opacity:1;transition:clip-path .42s cubic-bezier(.6,0,.4,1),opacity .2s}
+#fade.on{clip-path:circle(80% at 50% 55%)}
+#fade::before{content:'';position:absolute;left:50%;top:55%;width:120px;height:120px;margin:-60px 0 0 -60px;background:radial-gradient(circle,#ff8cc0 0 9px,transparent 10px) 0 0/40px 40px;opacity:0;transform:scale(.4) rotate(0);transition:opacity .3s,transform .5s ease}
+#fade.on::before{opacity:.35;transform:scale(1.4) rotate(60deg)}
+
+@media (prefers-reduced-motion:reduce){
+  body[class*="jz-shake"] #stage,body[class*="jz-shake"] .ui,body[class*="jz-shake"] #levelUp,body[class*="jz-shake"] #results,body[class*="jz-shake"] #pack{animation:none!important}
+  .jz-combo,.jz-combo .jc-word{transition:none;animation:none!important}
+  #fade{clip-path:none;opacity:0;transition:opacity .3s}
+  #fade.on{opacity:1}
+  #fade::before{display:none}
+}

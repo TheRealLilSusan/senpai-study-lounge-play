@@ -1,0 +1,36 @@
+/* SS-tier pull (Dec 19): see js/gacha-ss.js */
+.ss-gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .5s}
+.ss-gl.on{opacity:1}
+#pack > .ss-gl.pk{z-index:0}
+#pack .pk-cut > .ss-gl.ci{z-index:1}
+#pack .ss-flash{position:absolute;inset:0;z-index:10;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 46%,#fff 0%,color-mix(in srgb,var(--fc,#fff) 70%,#fff) 26%,color-mix(in srgb,var(--fc,#fff) 35%,transparent) 55%,transparent 80%)}
+#pack .ss-flash.on{animation:ssFlash .42s ease-out}
+#pack .ss-flash.big{animation:ssFlash .8s ease-out}
+@keyframes ssFlash{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
+
+/* build-up: the pack glows in the climbing rarity colour, each step punches the glow */
+#pack .pk-pack.ss-charge .pk-tilt{filter:drop-shadow(0 0 14px var(--ssg,#cfe3ff)) drop-shadow(0 0 40px color-mix(in srgb,var(--ssg,#cfe3ff) 70%,transparent));transition:filter .25s}
+#pack .pk-pack.ss-charge.ss-tick .pk-body{animation:ssTick .38s ease-out}
+#pack .pk-pack.ss-charge.ss-ur .pk-tilt{animation:ssPrism 1.2s linear infinite}
+#pack .pk-pack.torn .pk-tilt{filter:none}
+@keyframes ssTick{0%{filter:brightness(2.2) saturate(.6)}100%{filter:none}}
+@keyframes ssPrism{0%{filter:drop-shadow(0 0 16px #ff9ad5) drop-shadow(0 0 44px #ff9ad5)}33%{filter:drop-shadow(0 0 16px #ffe08a) drop-shadow(0 0 44px #ffe08a)}66%{filter:drop-shadow(0 0 16px #9ee7ff) drop-shadow(0 0 44px #9ee7ff)}100%{filter:drop-shadow(0 0 16px #ff9ad5) drop-shadow(0 0 44px #ff9ad5)}}
+
+/* rare flips: the card jumps at the camera and lands */
+#pack .pk-card.ss-pop .pc-inner{animation:ssPop .62s cubic-bezier(.2,1.4,.4,1)}
+#pack .pk-card.r-SSR.ss-pop .pc-inner,#pack .pk-card.r-UR.ss-pop .pc-inner{animation-duration:.8s}
+@keyframes ssPop{0%{scale:1}35%{scale:1.22}100%{scale:1}}
+
+/* cut-in: the canvas draws her; the old image stays hidden while the cinematic runs */
+#pack .pk-cut .ss-her{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#pack .pk-cut.ss .ci-img{opacity:0!important;animation:none!important}
+#pack .pk-cut.ss .ci-bg{transition:filter .35s}
+#pack .pk-cut.ss:not(.ss-on) .ci-bg{filter:brightness(.38) saturate(1.2)}
+#pack .pk-cut.ss .ci-bar{transition:height .35s cubic-bezier(.16,1,.3,1)}
+#pack .pk-cut.ss:not(.ss-on) .ci-bar{height:15vh}
+/* the name plate, rarity and stars wait for the reveal, then play (their animations restart when ss-on lands) */
+#pack .pk-cut.ss:not(.ss-on) :is(.ci-text,.ci-rar,.ci-rule,.ci-stars i,.ci-text b,.ci-new,.ci-bloom,.ci-tap){animation:none!important;opacity:0!important}
+#pack .pk-cut.ss.ss-on .ci-rar{animation:ssSlam .5s cubic-bezier(.2,1.3,.4,1) .3s both}
+#pack .pk-cut.ss.ss-on[data-rar=UR] .ci-rar{animation:ssSlam .5s cubic-bezier(.2,1.3,.4,1) .3s both,gxPrism 3s linear 1s infinite}
+@keyframes ssSlam{0%{opacity:0;transform:scale(2.6) rotate(-6deg);filter:blur(6px)}60%{opacity:1;transform:scale(.94) rotate(0);filter:none}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.ss-gl,#pack .ss-flash{display:none}}

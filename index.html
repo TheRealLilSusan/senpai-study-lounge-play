@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Senpai Study Lounge — PRIVATE TEST COPY</title>
+<meta name="claude:search" content="An anime visual-novel study game where a flirtatious senpai tutor teaches lessons from your own topics, notes or uploaded lecture slides on a whiteboard. Every upload becomes a saved lesson in a My Lessons folder, split into short parts that each end in a Kahoot-style quiz with colored answer tiles and a timer. Answer her questions to earn yen and raise your bond, keep a daily streak, pull a card-pack gacha for gifts and swimsuits, run a Pomodoro study timer, clear daily missions, and unlock scenes like her confession and a beach episode. Also called a dating-sim study app or AI tutor game.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 30%22%3E%3Cpath fill=%22%23ff6fa5%22 d=%22M16 29S1 19.6 1 9.6C1 4.8 4.8 1 9.4 1c2.8 0 5.2 1.4 6.6 3.6C17.4 2.4 19.8 1 22.6 1 27.2 1 31 4.8 31 9.6 31 19.6 16 29 16 29z%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Kalam:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Kalam:wght@400;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=Banners%20v1%20%C2%B7%20Founders%20Edition&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=Banners%20v1%20%C2%B7%20Founders%20Edition&display=swap"></noscript>
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/lessons.css">
+<link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/gacha-fx.css">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/fx-polish.css">
+<link rel="stylesheet" href="css/juice.css">
+<link rel="stylesheet" href="css/hype.css">
+<link rel="stylesheet" href="css/dating.css">
+<link rel="stylesheet" href="css/retention.css">
+<link rel="stylesheet" href="css/studyloop.css">
+<link rel="stylesheet" href="css/ambience.css">
+<link rel="stylesheet" href="css/payoff.css">
+<link rel="stylesheet" href="css/patch.css">
+<link rel="stylesheet" href="css/giftfx.css">
+<link rel="stylesheet" href="css/ideas.css">
+<link rel="stylesheet" href="css/gacha-ss.css">
+</head>
+<body>
+
+<!-- Loading screen: shows before anything else -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="inkRough" x="-15%" y="-15%" width="130%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="3" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.8 0 0 0 1.95" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="stickerLine" x="-6%" y="-4%" width="112%" height="108%" color-interpolation-filters="sRGB">
+    <feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="3" intercept="-0.3"/></feComponentTransfer>
+    <feMorphology in="a" operator="dilate" radius="7" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="1.4" result="db"/>
+    <feComponentTransfer in="db" result="ds"><feFuncA type="linear" slope="4" intercept="-1.6"/></feComponentTransfer>
+    <feFlood flood-color="#ffffff" result="wc"/><feComposite in="wc" in2="ds" operator="in" result="white"/>
+    <feGaussianBlur in="ds" stdDeviation="6" result="sb"/><feOffset in="sb" dx="4" dy="7" result="so"/>
+    <feFlood flood-color="#3a1f33" flood-opacity="0.32" result="sc"/><feComposite in="sc" in2="so" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs></svg>
+<div id="loading" role="status" aria-live="polite">
+  <div class="rd-load" aria-hidden="true"><div class="rd"></div><div class="rd-bar"><i class="rd-fill" id="ldFill"></i></div></div>
+  <div class="ld-box"><div class="ld-row"><span id="ldTip">Right answers make her blush.</span><span id="ldPct">0%</span></div></div>
+</div>
+
+<div id="stage">
+  <div id="bg"><img id="bgA" alt=""><img id="bgB" alt=""></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+  <div id="storm" class="hidden" aria-hidden="true"><i class="rain r1"></i><i class="rain r2"></i><i class="rain r3"></i><i id="stormFlash" class="flash"></i></div>
+
+  <div id="char">
+    <div id="charWrap">
+      <img id="charImg" alt="Aoi-senpai" draggable="false"><img id="charImg2" alt="" draggable="false" style="opacity:0"><img id="faceImg" class="face" alt="" aria-hidden="true"><img id="faceImg2" class="face" alt="" aria-hidden="true">
+      <div id="blushFx" aria-hidden="true"></div>
+    </div>
+    <div id="fitting" class="hidden" aria-hidden="true">
+      <div class="ft-rod"></div>
+      <div class="ft-curtain l"></div><div class="ft-curtain r"></div>
+      <div class="ft-toss"></div>
+    </div>
+    <div id="emotes" aria-hidden="true"></div>
+    <div id="aside" class="hidden" role="status"></div>
+  </div>
+
+  <!-- Whiteboard: lesson points, slides, flashcards -->
+  <section id="board" class="hidden" aria-label="Whiteboard">
+    <div class="board-frame">
+      <div class="board-head">
+        <span id="boardTitle">Whiteboard</span>
+        <span id="boardCount"></span>
+      </div>
+      <div id="boardBody"></div>
+      <div class="board-tray" aria-hidden="true"><i class="mk mk1"></i><i class="mk mk2"></i><i class="eraser"></i></div>
+    </div>
+  </section>
+</div>
+
+<!-- Top-left: trainer card (bond) -->
+<div id="hud" class="ui">
+  <button id="bondCard" type="button" aria-label="Open bond panel">
+    <span class="bc-heart"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29S1 19.6 1 9.6C1 4.8 4.8 1 9.4 1c2.8 0 5.2 1.4 6.6 3.6C17.4 2.4 19.8 1 22.6 1 27.2 1 31 4.8 31 9.6 31 19.6 16 29 16 29z"/></svg><b id="bcLevel">0</b></span>
+    <span class="bc-main">
+      <span class="bc-kicker">Bond with Aoi</span>
+      <span class="bc-name" id="bcName">New Kouhai</span>
+      <span class="bc-bar"><i id="bcFill"></i></span>
+      <span class="bc-sub" id="bcSub">0 / 50 to Study Buddy</span>
+    </span>
+  </button>
+</div>
+
+<!-- Top-centre: what we're studying -->
+<div id="lessonPill" class="ui hidden">
+  <span id="lpTitle">Lesson</span>
+  <span id="lpDots"></span>
+</div>
+
+<!-- Top-right: currencies, clock, menu -->
+<div id="topRight" class="ui">
+  <div class="caps">
+    <button class="cap" id="yenChip" type="button" aria-label="Yen — open shop"><span class="coin" aria-hidden="true">¥</span><b id="yenCount">¥0</b><span class="cap-plus" aria-hidden="true">+</span></button>
+    <button class="cap" id="streakChip" type="button" aria-label="Daily streak — open calendar"><svg class="ico flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2s5 4.6 5 10a5 5 0 0 1-10 0c0-2.4 1.2-4 1.2-4s.4 2 2 2.6C10 7.4 12 2 12 2z"/></svg><b id="streakCount">0</b><span class="cap-l">days</span></button>
+    <span class="cap clock" id="clockChip" title="Her time follows your real clock"><b id="clockTime">--:--</b><span id="clockPeriod">Night</span></span>
+  </div>
+  <div class="rbtns">
+    <button class="rbtn" id="btnCalendar" type="button" aria-label="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke-width="2.2"/><path d="M3 10h18M8 3v4M16 3v4" stroke-width="2.2" stroke-linecap="round"/></svg><span>Calendar</span></button>
+    <button class="rbtn" id="btnShop" type="button" aria-label="Shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z" fill="none" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke-width="2.2"/></svg><span>Shop</span></button>
+    <button class="rbtn" id="btnScrap" type="button" aria-label="Scrapbook"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke-width="2.2"/><rect x="7.5" y="6.5" width="9" height="8" rx="1" fill="none" stroke-width="2"/><path d="M8 18h8" fill="none" stroke-width="2" stroke-linecap="round"/></svg><span>Scrapbook</span><i class="dot hidden" id="scrapDot"></i></button>
+    <button class="rbtn" id="btnMissions" type="button" aria-label="Daily missions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="18" rx="2.5" fill="none" stroke-width="2.2"/><path d="M9 3.5h6v3H9zM8.5 12l2 2 4-4.5M8.5 17.5h7" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Missions</span><i class="dot hidden" id="missionDot"></i></button>
+    <button class="rbtn" id="btnTimer" type="button" aria-label="Study timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke-width="2.2"/><path d="M12 9.5v4l2.6 1.8M9.5 2.8h5M19 6.5l1.4-1.4" fill="none" stroke-width="2.2" stroke-linecap="round"/></svg><span>Timer</span></button>
+    <button class="rbtn" id="btnSettings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke-width="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke-width="2.2" stroke-linecap="round"/></svg><span>Menu</span></button>
+  </div>
+  <button type="button" id="timerChip" class="timer-chip hidden" aria-label="Study timer"><span class="tc-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle id="tcArc" cx="18" cy="18" r="15.5"/></svg></span><span class="tc-txt"><small id="tcPhase">Focus</small><b id="tcTime">25:00</b></span></button>
+</div>
+
+<div id="choices" class="ui hidden"></div>
+
+<!-- Dialogue -->
+<div id="console" class="ui">
+  <div id="dlgTop">
+    <div id="nameplate"><span class="np-jp">葵先輩</span><span class="np-en">Aoi-senpai</span></div>
+    <div id="quick">
+      <button type="button" class="qb help hidden" id="qHelp" title="She explains this part a different way">I don't get it</button>
+      <button type="button" id="qAuto" class="qb">Auto</button>
+      <button type="button" id="qLog" class="qb">Log</button>
+      <button type="button" id="qHide" class="qb">Hide</button>
+      <button id="voicePill" type="button" class="qb" aria-label="Toggle voice"><span id="voiceIcon" aria-hidden="true"></span><span id="voiceLabel">Voice on</span><span id="voiceDots" class="hidden"><i></i><i></i><i></i></span></button>
+    </div>
+  </div>
+  <div id="dlg" role="button" tabindex="0" aria-label="Dialogue — click or press Space to continue">
+    <p id="dlgText"></p>
+    <p id="dlgLive" class="sr-only" role="status" aria-live="polite"></p>
+    <span id="nextHint" class="hidden" aria-hidden="true"></span>
+    <form id="chatForm" autocomplete="off">
+      <input id="chatInput" type="text" maxlength="400" placeholder="Talk to her or ask anything about the lesson…" aria-label="Talk to Aoi">
+      <button type="submit">Say</button>
+    </form>
+    <p id="chatOffline" class="chat-offline hidden" role="status"></p>
+  </div>
+</div>
+
+<!-- Home bar -->
+<nav id="menu" class="ui" aria-label="Game menu">
+  <button type="button" data-act="lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke-width="2.2"/><path d="M8 20l4-4 4 4" fill="none" stroke-width="2.2"/></svg><span>Lessons</span></button>
+  <button type="button" data-act="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke-width="2.2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.1" fill="none" stroke-width="2.2" stroke-linecap="round"/></svg><span>Quiz</span></button>
+  <button type="button" data-act="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="13" height="16" rx="2" fill="none" stroke-width="2.2"/><path d="M4 7v12a2 2 0 0 0 2 2h9" fill="none" stroke-width="2.2"/></svg><span>Cards</span></button>
+  <button type="button" data-act="study" class="m-study"><span class="ms-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z" fill="none" stroke-width="2.2"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5" fill="none" stroke-width="2.2"/></svg></span><span>Study</span><b class="m-badge hidden" id="studyBadge" aria-label="mistakes due"></b></button>
+  <button type="button" data-act="bond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.9 3.9 0 0 1 12 8.6a3.9 3.9 0 0 1 7 2.2c0 4.8-7 9.2-7 9.2z" fill="none" stroke-width="2.2"/></svg><span>Bond</span></button>
+  <button type="button" data-act="wardrobe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l3 2 3-2 5 3-2 4-2-1v12H8V9l-2 1-2-4 5-3z" fill="none" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Outfit</span></button>
+  <button type="button" data-act="scene"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke-width="2.2"/><path d="M3 16l5-5 4 4 3-3 6 6" fill="none" stroke-width="2.2"/></svg><span>Scene</span></button>
+</nav>
+
+<button id="unhide" class="hidden" type="button">Show menus</button>
+
+<!-- Study: topic / notes / slides -->
+<div id="studyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="studyTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="studyTitle">What are we studying?</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="topic" class="on" type="button">Topic</button>
+      <button role="tab" data-tab="notes" type="button">Paste notes</button>
+      <button role="tab" data-tab="slides" type="button">Upload slides</button>
+    </div>
+    <div class="tab-pane" data-pane="topic">
+      <p class="muted">Name anything. She'll build a full lesson with questions along the way.</p>
+      <form id="topicForm" class="row-form"><input id="topicInput" type="text" maxlength="200" placeholder="e.g. Krebs cycle, ANOVA, the French Revolution"><button type="submit" class="btn-primary">Teach me</button></form>
+      <div class="suggest" id="topicSuggest"></div>
+    </div>
+    <div class="tab-pane hidden" data-pane="notes">
+      <p class="muted">Paste lecture notes, a textbook section or a study guide. She'll work out what it is and teach it properly.</p>
+      <textarea id="notesInput" rows="9" placeholder="Paste your notes here…"></textarea>
+      <div class="sheet-foot"><span class="muted" id="notesCount">0 characters</span><button id="notesGo" class="btn-primary" type="button">Teach me this</button></div>
+    </div>
+    <div class="tab-pane hidden" data-pane="slides">
+      <label id="dropzone" for="fileInput">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="24" rx="3" fill="none" stroke-width="2.4"/><path d="M24 39V25m0 0l-6 6m6-6l6 6" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <b>Drop your lecture slides here</b>
+        <span>PDF, PowerPoint (.pptx) or slide images · up to 60 slides</span>
+      </label>
+      <input id="fileInput" type="file" accept=".pdf,.pptx,image/*,application/pdf" multiple hidden>
+      <div id="slideStatus" class="muted"></div>
+    </div>
+  </div>
+</div>
+
+<!-- My Lessons folder + lesson plan (v19) -->
+<div id="lxModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lxTitle">
+  <div class="sheet wide lx-sheet">
+    <div class="sheet-head"><button type="button" class="lx-back hidden" id="lxBack" aria-label="Back to all lessons">‹</button><h2 id="lxTitle">My Lessons</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <div id="lxBody"></div>
+  </div>
+</div>
+
+<!-- Bond panel -->
+<div id="bondModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bondTitle">
+  <div class="sheet wide">
+    <div class="sheet-head"><h2 id="bondTitle">You &amp; Aoi</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <div id="bondTop"></div>
+    <div id="bondTrack"></div>
+    <div id="bondStats"></div>
+  </div>
+</div>
+
+<!-- Shop -->
+<div id="shopModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+  <div class="sheet wide">
+    <div class="sheet-head"><h2 id="shopTitle">Shop</h2><span class="purse"><span class="coin" aria-hidden="true">¥</span><b id="shopYen">¥0</b></span><span class="purse tixp" id="shopTix" title="Gacha tickets: one free pull each"></span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-shop="gifts" class="on" type="button">Gift Gacha</button>
+      <button role="tab" data-shop="swim" type="button">Swimsuits</button>
+      <button role="tab" data-shop="night" type="button">Nightwear</button>
+      <button role="tab" data-shop="val" type="button">Valentine</button>
+      <button role="tab" data-shop="outfits" type="button">Outfits</button>
+    </div>
+    <div id="shopGrid"></div>
+    <p class="muted small">Earn yen by answering her questions, finishing lessons and visiting every day.</p>
+  </div>
+</div>
+
+<!-- Calendar -->
+<div id="calModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="calTitle">Our calendar</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <div id="calStats"></div>
+    <div class="cal-nav"><button type="button" id="calPrev" aria-label="Previous month">‹</button><b id="calMonth"></b><button type="button" id="calNext" aria-label="Next month">›</button></div>
+    <div id="calGrid"></div>
+    <div id="calRewards"></div>
+  </div>
+</div>
+
+<!-- Outfits + scene -->
+<aside id="sceneDrawer" class="drawer hidden" aria-label="Outfit and scene">
+  <div class="sheet-head"><h2>Outfit &amp; scene</h2><button class="x" data-close aria-label="Close">×</button></div>
+  <h3>Outfit</h3>
+  <div id="wardrobeList" class="tile-grid"></div>
+  <h3>Location</h3>
+  <div id="locationList" class="loc-list"></div>
+  <h3>Time of day</h3>
+  <div id="timeList" class="seg"></div>
+</aside>
+
+<!-- Settings -->
+<div id="timerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="tmTitle">Study timer</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="tabs" role="tablist"><button role="tab" type="button" data-tmode="pomo" class="on">Pomodoro</button><button role="tab" type="button" data-tmode="free">Stopwatch</button></div>
+    <div class="tm-dial"><svg viewBox="0 0 120 120"><circle class="tm-track" cx="60" cy="60" r="52"/><circle class="tm-arc" id="tmArc" cx="60" cy="60" r="52"/></svg><div class="tm-read"><small id="tmPhase">Focus</small><b id="tmTime">25:00</b><span id="tmRound">Round 1 of 4</span></div></div>
+    <div id="tmSetup">
+      <div class="tm-opts" id="tmPomoOpts">
+        <div><span>Focus</span><div class="seg" id="tmFocus"><button type="button" data-v="15">15</button><button type="button" data-v="25" class="on">25</button><button type="button" data-v="45">45</button><button type="button" data-v="50">50</button></div></div>
+        <div><span>Break</span><div class="seg" id="tmBreak"><button type="button" data-v="5" class="on">5</button><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button></div></div>
+        <div><span>Rounds</span><div class="seg" id="tmRounds"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="4" class="on">4</button><button type="button" data-v="6">6</button></div></div>
+      </div>
+      <p class="muted small" id="tmNote">Every finished focus block earns yen and bond. She stays quiet while you work.</p>
+    </div>
+    <div class="tm-ctrl"><button type="button" class="btn-primary big" id="tmStart">Start focusing</button><button type="button" class="btn hidden" id="tmPause">Pause</button><button type="button" class="btn danger hidden" id="tmStop">End session</button></div>
+    <div class="tm-stats" id="tmStats"></div>
+  </div>
+</div>
+
+<div id="missionModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="msTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="msTitle">Daily missions</h2><span class="purse" id="msReset">Resets at midnight</span><button class="x" data-close aria-label="Close">×</button></div>
+    <ul id="missionList" class="ms-list"></ul>
+    <div id="missionBonus" class="ms-bonus"></div>
+  </div>
+</div>
+
+<div id="scrapModal" class="modal hidden bk-modal" role="dialog" aria-modal="true" aria-labelledby="scrapTitle">
+  <div class="bk-wrap">
+    <div class="bk-top"><h2 id="scrapTitle">Our scrapbook</h2><div class="tabs bk-toc" id="scrapTabs" role="tablist"></div><span class="purse" id="scrapCount"></span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="bk-stage"><button type="button" class="bk-nav" id="bkPrev" aria-label="Previous page">‹</button><div class="book" id="book"></div><button type="button" class="bk-nav" id="bkNext" aria-label="Next page">›</button></div>
+  </div>
+</div>
+
+<div id="photoDrop" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+  <div class="pd-phone"><span class="pd-ava">葵</span><div><b id="pdTitle">Aoi sent you 3 photos ♡</b><small id="pdNote"></small></div></div>
+  <div class="pd-photos" id="pdPhotos"></div>
+  <div class="pd-foot"><span class="pd-tix">+1 Gacha ticket</span><button type="button" class="btn-primary big" id="pdGo">Add to my scrapbook</button></div>
+</div>
+
+<div id="ageBlock" class="hidden" role="alertdialog" aria-modal="true" aria-labelledby="abTitle">
+  <div class="r-card"><div class="r-ribbon">Sorry!</div><h2 id="abTitle">This game is for adults 18+</h2><p>Senpai Study Lounge has romance and flirting, so it's only for players 18 and older. Thanks for understanding, and good luck with your studies.</p></div>
+</div>
+
+<aside id="settingsDrawer" class="drawer hidden" aria-label="Settings">
+  <div class="sheet-head"><h2>Settings</h2><button class="x" data-close aria-label="Close">×</button></div>
+  <h3>You</h3>
+  <form class="row-form" id="setMajorForm"><input id="setMajor" placeholder="Your major" maxlength="40" autocomplete="off"><button class="btn" type="submit">Save</button></form>
+  <h3>Study with</h3>
+  <div class="seg" id="setTutor"><button type="button" data-tutor="aoi">Aoi</button><button type="button" data-tutor="rin">Rin</button><button type="button" data-tutor="mio">Momo</button></div>
+  <p class="muted small" id="tutorNote"></p>
+  <h3>Her voice</h3>
+  <label class="toggle"><input type="checkbox" id="setVoice"><span>Voice on</span></label>
+  <label class="range">Speed <input type="range" id="setSpeed" min="0.7" max="1.3" step="0.05"><b id="setSpeedVal">0.85x</b></label>
+  <button type="button" class="btn" id="setTest">Test her voice</button>
+  <p class="muted small" id="voiceStatus"></p>
+  <h3>Sound</h3>
+  <label class="range">Music <input type="range" id="setMusic" min="0" max="1" step="0.05"></label>
+  <label class="range">Effects <input type="range" id="setSfx" min="0" max="1" step="0.05"></label>
+  <h3>Motion</h3>
+  <label class="toggle"><input type="checkbox" id="setIdle"><span>Idle breathing and sway</span></label>
+  <h3>Dialogue</h3>
+  <label class="toggle"><input type="checkbox" id="setSticker"><span id="stickerLabel">Sticker outline on Aoi</span></label>
+  <label class="toggle"><input type="checkbox" id="setAuto"><span>Auto-advance after she finishes speaking</span></label>
+  <label class="range">Text speed <input type="range" id="setText" min="8" max="45" step="1"><b id="setTextVal"></b></label>
+  <h3>Dev mode</h3>
+  <label class="toggle"><input type="checkbox" id="setDev"><span>Show developer tools</span></label>
+  <div id="devTools" class="hidden">
+    <button type="button" class="btn-primary" id="devAll" style="width:100%;margin:6px 0">Unlock everything</button>
+    <p class="muted small">Max bond, ¥99,999, every outfit and swimsuit, beach unlocked.</p>
+    <div class="dev-row"><span class="small muted">Set bond level</span><div class="seg" id="devTiers"></div></div>
+    <div class="dev-grid">
+      <button type="button" class="btn" id="devYen">+¥10,000</button>
+      <button type="button" class="btn" id="devLevel">Play level-up</button>
+      <button type="button" class="btn" id="devBeach">Play beach episode</button>
+      <button type="button" class="btn" id="devScene5">Scene: her secret</button>
+      <button type="button" class="btn" id="devScene6">Scene: after class</button>
+      <button type="button" class="btn" id="devStreak">Add 7-day streak</button>
+      <button type="button" class="btn" id="devGacha">Free gacha pull</button>
+      <button type="button" class="btn" id="devStorm">Storm night</button>
+      <button type="button" class="btn" id="devNightUR">Simulate UR pull</button>
+      <button type="button" class="btn" id="devTix">+3 tickets</button>
+      <button type="button" class="btn" id="devPhotos">Open scrapbook</button>
+    </div>
+  </div>
+  <h3>Game</h3>
+  <button type="button" class="btn" id="setTitle">Back to title screen</button>
+  <button type="button" class="btn danger" id="setReset">Start a new game</button>
+  <p class="muted small">Progress is saved in this browser.</p>
+</aside>
+
+<aside id="logDrawer" class="drawer hidden" aria-label="Dialogue log">
+  <div class="sheet-head"><h2>Log</h2><button class="x" data-close aria-label="Close">×</button></div>
+  <div id="logList"></div>
+</aside>
+
+<!-- Bond level-up celebration -->
+<div id="levelUp" class="hidden" role="dialog" aria-modal="true" aria-labelledby="luTitle">
+  <div class="lu-rays" aria-hidden="true"></div>
+  <div class="lu-burst" aria-hidden="true"></div>
+  <div class="lu-intro" aria-hidden="true">
+    <div class="lu-big"><span class="lu-fill"></span><b id="luFrom">0</b></div>
+    <div class="lu-slam"><span>BOND</span> <span>LEVEL</span> <span>UP!</span></div>
+  </div>
+  <div class="lu-card">
+    <div class="lu-kicker">Bond level up</div>
+    <div class="lu-heart"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29S1 19.6 1 9.6C1 4.8 4.8 1 9.4 1c2.8 0 5.2 1.4 6.6 3.6C17.4 2.4 19.8 1 22.6 1 27.2 1 31 4.8 31 9.6 31 19.6 16 29 16 29z"/></svg><b id="luLevel">1</b></div>
+    <h2 id="luTitle">Study Buddy</h2>
+    <p id="luBlurb"></p>
+    <ul id="luUnlocks"></ul>
+    <button type="button" class="btn-primary" id="luGo">Continue</button>
+  </div>
+</div>
+
+<!-- Title -->
+<div id="title" class="hidden" role="dialog" aria-modal="true" aria-labelledby="titleH">
+  <div class="t-art" aria-hidden="true"></div><div class="t-petals" aria-hidden="true"></div>
+  <div class="t-left">
+    <div class="t-jp">先輩スタディラウンジ</div>
+    <h1 id="titleH">Senpai Study<br>Lounge</h1>
+    <p>Study anything with Aoi, Rin or Momo. Your tutor teaches from your topics, notes and lecture slides, quizzes you as you go, and gets a little closer every time you do well.</p>
+    <div class="t-btns"><button type="button" class="btn-primary big" id="titleStart">Start</button><button type="button" class="btn ghost" id="titleNew">New game</button></div>
+    <div class="t-meta" id="titleMeta"></div>
+  </div>
+  
+</div>
+
+<!-- Loading between scenes -->
+<div id="sceneLoad" class="hidden" aria-hidden="true">
+  <div class="rd-load"><div class="rd"></div><div class="rd-bar"><i class="rd-fill" id="slFill"></i></div></div>
+</div>
+
+<!-- Gacha -->
+<!-- Results -->
+<div id="pack" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+    <div class="pk-rays" aria-hidden="true"></div>
+    <div class="pk-head"><span class="g-ribbon" id="pkTitle">Gift Gacha</span></div>
+    <div class="pk-stage">
+      <button type="button" id="pkPack" class="pk-pack" aria-label="Tear open the pack">
+        <span class="pk-tilt">
+          <span class="pk-body"><span class="pk-sun"></span><span class="pk-waves"></span><img class="pk-art" id="pkArt" src="portrait.webp" alt="" loading="lazy"><span class="pk-holo"></span><span class="pk-glare"></span><span class="pk-logo"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29S1 19.6 1 9.6C1 4.8 4.8 1 9.4 1c2.8 0 5.2 1.4 6.6 3.6C17.4 2.4 19.8 1 22.6 1 27.2 1 31 4.8 31 9.6 31 19.6 16 29 16 29z"/></svg><b>Aoi</b><small id="pkSub">Gift Pack</small></span><span class="pk-count" id="pkCount">×1</span><span class="pk-crimp bot"></span></span>
+          <span class="pk-top"><span class="pk-crimp"></span><span class="pk-tear"></span></span>
+          <span class="pk-slit"></span>
+        </span>
+      </button>
+      <div class="pk-shards" id="pkShards" aria-hidden="true"></div>
+      <div id="pkCards" class="pk-cards"></div>
+      <div id="pkBeam" class="pk-beam" aria-hidden="true"></div>
+    </div>
+    <div id="pkFlash" class="pk-flash" aria-hidden="true"></div>
+    <div id="pkConfetti" class="pk-confetti" aria-hidden="true"></div>
+    <div id="pkCut" class="pk-cut hidden" role="button" tabindex="0" aria-label="Continue">
+      <div class="ci-bg"></div><div class="ci-lines"></div><div class="ci-band"></div>
+      <img id="ciImg" class="ci-img" alt=""><div id="ciIcon" class="ci-icon"></div>
+      <div class="ci-text"><span id="ciRar" class="ci-rar">SSR</span><span id="ciStars" class="ci-stars"></span><b id="ciName"></b><small id="ciSub"></small></div>
+      <span id="ciNew" class="ci-new">NEW!</span>
+      <p class="ci-tap">Tap to continue</p>
+    </div>
+    <p id="pkHint" class="pk-hint">Click to tear</p>
+    <div class="pk-actions"><button type="button" id="pkSkip" class="btn sm hidden">Skip</button><button type="button" id="pkGo" class="btn-primary big hidden">Collect</button><button type="button" id="pkAgain" class="btn-primary big pk-again hidden">Pull again</button></div>
+  </div>
+  <div id="results" class="hidden" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+  <div class="r-card">
+    <div class="r-ribbon" id="resKicker">Results</div>
+    <h2 id="resTitle"></h2>
+    <div id="resGrade" class="r-grade">S</div>
+    <p id="resLine" class="res-line"></p>
+    <ul id="resRows" class="r-rows"></ul>
+    <button type="button" class="btn-primary big" id="resGo">Continue</button>
+  </div>
+</div>
+
+<!-- Daily login -->
+<div id="daily" class="hidden" role="dialog" aria-modal="true" aria-labelledby="dayTitle">
+  <div class="r-card">
+    <div class="r-ribbon" id="dayTitle">Daily login bonus</div>
+    <div id="dayStamps"></div>
+    <div class="day-reward"><span class="coin big" aria-hidden="true">¥</span><b id="dayReward">+¥100</b></div>
+    <div class="day-streak"><svg class="ico flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2s5 4.6 5 10a5 5 0 0 1-10 0c0-2.4 1.2-4 1.2-4s.4 2 2 2.6C10 7.4 12 2 12 2z"/></svg><b id="dayStreak">1-day streak</b></div>
+    <p class="muted small" id="dayExtra"></p>
+    <button type="button" class="btn-primary big" id="dayGo">Collect</button>
+  </div>
+</div>
+
+<div id="lightbox" class="hidden" role="dialog" aria-modal="true" aria-label="Slide"><img id="lightImg" alt=""><button class="x" type="button" aria-label="Close">×</button></div>
+<div id="fade" aria-hidden="true"></div>
+<div id="toast" class="hidden" role="status"></div>
+<div id="dropOverlay" class="hidden" aria-hidden="true"><b id="dropName">Drop your slides for Aoi</b></div>
+
+<script src="js/data.js"></script>
+<script src="js/faces-data.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/teach.js"></script>
+<script src="js/banners-data.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/systems.js"></script>
+<script src="js/main.js"></script>
+<script src="js/features.js"></script>
+<script src="js/study.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/story.js"></script>
+<script src="js/tidy.js"></script>
+<script src="js/polish.js"></script>
+<script src="js/gacha-fx.js"></script>
+<script src="js/fx-polish.js"></script>
+<script src="js/juice.js"></script>
+<script src="js/hype.js"></script>
+<script src="js/dating.js"></script>
+<script src="js/retention.js"></script>
+<script src="js/studyloop.js"></script>
+<script src="js/ambience.js"></script>
+<script src="js/payoff.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/patch.js"></script>
+<script src="js/giftfx.js"></script>
+<script src="js/ideas.js"></script>
+<script src="js/gacha-ss.js"></script>
+<script src="js/vox.js"></script>
+</body>
+</html>

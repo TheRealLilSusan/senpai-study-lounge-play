@@ -1,0 +1,415 @@
+#pack:has(.pk-beam.on:not(.fade)) .pk-head{opacity:.2;transition:opacity .3s ease}
+#pack .pk-head{transition:opacity .4s ease}
+/* v20 gacha look: a dark night stage lit by the cards, foil card backs, metal rarity frames, a cinematic cut-in.
+   Loaded after polish.css. Overrides game.css only inside #pack. Motion is transform/opacity; reduced motion respected. */
+
+@property --gx-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+#pack{--night:#0e0a26;--night2:#1c1446;--gold:#f6c35c;--gold2:#fff3c8;
+  background:radial-gradient(120% 90% at 50% 40%,var(--night2) 0%,var(--night) 58%,#05030f 100%)}
+#pack[data-theme=swim]{background:radial-gradient(120% 90% at 50% 40%,#123c63 0%,#081d36 58%,#030b17 100%)}
+#pack[data-theme=night]{background:radial-gradient(120% 90% at 50% 40%,#261a5a 0%,#110a2e 58%,#04020d 100%)}
+/* vignette over everything on the stage */
+#pack::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(130% 100% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.pk-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pk-fx.back{z-index:0}
+.pk-fx.front{z-index:9}
+
+/* the old sunburst becomes a soft breathing light in the colour of the best card */
+#pack .pk-rays{width:110vmax;height:110vmax;top:46%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc,#fff) 38%,transparent),color-mix(in srgb,var(--rc,#fff) 10%,transparent) 45%,transparent 70%);opacity:.35;animation:gxBreath 5s ease-in-out infinite}
+#pack.revealed .pk-rays{opacity:.6}
+@keyframes gxBreath{50%{scale:1.08;opacity:.5}}
+
+/* title ribbon → engraved plate */
+#pack .pk-head .g-ribbon{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid rgba(246,195,92,.55);color:var(--gold2);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);
+  font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 0 rgba(0,0,0,.4);padding:6px 22px;border-radius:999px}
+#pack .pk-head .g-ribbon::before,#pack .pk-head .g-ribbon::after{display:none}
+#pack .pk-hint{color:rgba(255,255,255,.82);font-weight:700;letter-spacing:.02em;text-shadow:0 0 12px rgba(255,255,255,.35);animation:gxHint 2s ease-in-out infinite}
+@keyframes gxHint{50%{opacity:.45}}
+
+/* ---------- pack: foil envelope with a gold hairline frame ---------- */
+#pack .pk-top,#pack .pk-body{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 0 0 7px rgba(0,0,0,.06),inset 0 0 0 8px rgba(246,195,92,.75),0 24px 50px rgba(0,0,0,.55)}
+#pack .pk-body::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 22%,transparent 70%,rgba(0,0,0,.28));border-radius:inherit}
+#pack .pk-count{background:rgba(10,6,30,.7);color:var(--gold2);border:1px solid rgba(246,195,92,.7);font-family:Georgia,serif;font-style:italic}
+#pack .pk-pack.hot .pk-body{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 0 8px #ffe07a,0 0 40px rgba(255,210,80,.65),0 24px 50px rgba(0,0,0,.55)}
+#pack .pk-pack.in{transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .5s}
+#pack .pk-pack.torn .pk-top{transition:none;animation:gxTearOff .9s cubic-bezier(.3,.1,.4,1) forwards}
+@keyframes gxTearOff{0%{transform:none;opacity:1}22%{transform:rotate(-8deg) translate(-4px,-12px);opacity:1}100%{transform:translate(70%,-260%) rotate(46deg);opacity:0}}
+#pack .pk-pack.gone .pk-body{transform:translateY(40%) scale(.92);opacity:0;transition:transform .5s cubic-bezier(.4,0,1,1),opacity .4s ease}
+/* light leaking out of the opened top before the pillar */
+#pack .pk-pack.torn::before{content:'';position:absolute;left:8%;right:8%;top:12%;height:10%;border-radius:50%;background:radial-gradient(closest-side,#fff,color-mix(in srgb,var(--rc) 80%,#fff) 40%,transparent);animation:gxLeak .7s ease-out forwards;z-index:3}
+@keyframes gxLeak{from{opacity:0;transform:scaleX(.2)}30%{opacity:1}to{opacity:0;transform:scaleX(1.6) scaleY(2)}}
+/* the shards of the old tear are replaced by canvas sparks */
+#pack .pk-shards i{display:none}
+
+/* ---------- light pillar ---------- */
+#pack .pk-beam{width:18px;filter:none;border-radius:9px;background:linear-gradient(0deg,#fff 0%,#fff 60%,transparent);box-shadow:0 0 18px 6px #fff,0 0 60px 26px var(--bc,#fff),0 0 140px 60px color-mix(in srgb,var(--bc,#fff) 45%,transparent)}
+#pack .pk-beam.b-SSR.on,#pack .pk-beam.b-UR.on{width:26px;background:linear-gradient(0deg,#fff,#fff 60%,transparent)}
+#pack .pk-beam.b-UR.on{box-shadow:0 0 18px 8px #fff,0 0 70px 30px #ffb3e8,0 0 150px 70px rgba(158,231,255,.55)}
+@keyframes beamPulse{50%{width:40px}}
+#pack .pk-flash{background:radial-gradient(circle at 50% 45%,#fff 0%,color-mix(in srgb,var(--rc) 55%,#fff) 35%,transparent 75%)}
+#pack.quake .pk-stage{animation:gxPunch .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes gxPunch{0%{scale:1}20%{scale:1.035}100%{scale:1}}
+
+/* ---------- cards: shared ---------- */
+#pack .pk-card{position:relative;transition:transform .75s cubic-bezier(.16,1,.3,1)}
+#pack .pc-inner{transition:transform .5s cubic-bezier(.2,.75,.2,1)}
+#pack .pc-face{border:0;border-radius:12px}
+/* shuffle: the stack fans out in an arc, riffles (odd and even cards pass each other), then squares back up for the deal.
+   Lasts 1.15s, the length of the timer in openPack. Transform only. */
+#pack .pk-cards.shuffle .pk-card{animation:gxRiffle 1.15s cubic-bezier(.45,0,.2,1) both!important;animation-delay:calc(var(--fi,0) * 12ms);transform-origin:50% 120%}
+#pack .pk-cards.shuffle .pk-card:nth-child(even){animation-name:gxRiffleB!important}
+@keyframes gxRiffle{
+  0%{rotate:0deg;translate:0 0}
+  30%,46%{rotate:calc(var(--fo,0) * 7deg);translate:calc(var(--fo,0) * 22px) calc(var(--fo,0) * var(--fo,0) * -5px - 34px)}
+  62%{rotate:calc(var(--fo,0) * -2deg);translate:calc(var(--fo,0) * -12px) -14px}
+  100%{rotate:0deg;translate:0 0}}
+@keyframes gxRiffleB{
+  0%{rotate:0deg;translate:0 0}
+  30%,46%{rotate:calc(var(--fo,0) * 7deg);translate:calc(var(--fo,0) * 22px) calc(var(--fo,0) * var(--fo,0) * -5px - 34px)}
+  62%{rotate:calc(var(--fo,0) * -2deg);translate:calc(var(--fo,0) * -12px) 10px}
+  100%{rotate:0deg;translate:0 0}}
+/* rarity light behind each card as it is dealt: brighter for rarer cards */
+#pack .pk-card{isolation:isolate}
+#pack .pk-card.r-R{--ga:.22}#pack .pk-card.r-SR{--ga:.55}#pack .pk-card.r-SSR{--ga:.8}#pack .pk-card.r-UR{--ga:1}
+#pack .pk-card::before{content:'';position:absolute;inset:0;border-radius:12px;pointer-events:none;z-index:-1;opacity:0;box-shadow:0 0 22px 8px color-mix(in srgb,var(--rc) 85%,transparent),0 0 60px 22px color-mix(in srgb,var(--rc) 45%,transparent)}
+#pack .pk-card.lit::before{animation:gxLit .9s ease-out forwards}
+#pack .pk-card.flip::before{animation:none;opacity:0}
+@keyframes gxLit{0%{opacity:0;transform:scale(.5)}35%{opacity:var(--ga);transform:scale(1.1)}100%{opacity:calc(var(--ga) * .35);transform:scale(1)}}
+/* expanding rings from the spread for SSR / UR (added by gacha-fx.js) */
+#pack .gx-shock{position:absolute;left:50%;top:44%;width:64vmin;height:64vmin;margin:-32vmin 0 0 -32vmin;border-radius:50%;pointer-events:none;z-index:8;border:2px solid var(--rc);box-shadow:0 0 24px var(--rc),inset 0 0 18px var(--rc);animation:gxShock .9s cubic-bezier(.1,.7,.2,1) forwards}
+@keyframes gxShock{from{transform:scale(.25);opacity:1}to{transform:scale(2.6);opacity:0}}
+#pack .pk-cards.spin .pk-card{animation:gxRise .9s cubic-bezier(.16,1,.3,1)!important}
+@keyframes gxRise{from{scale:.6;translate:0 40px;rotate:-14deg;opacity:0}60%{opacity:1}}
+#pack .pk-cards:not(.stacked) .pk-card{transition-timing-function:cubic-bezier(.16,1,.3,1)}
+
+/* back: navy lacquer, gold foil frame and a heart seal */
+#pack .pc-back{background:
+    radial-gradient(circle at 50% 46%,rgba(255,79,154,.22),transparent 42%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),
+    linear-gradient(160deg,#2a1f63,#160f3a 55%,#0d0826);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 6px #160f3a,inset 0 0 0 7px rgba(246,195,92,.85),inset 0 0 0 10px #160f3a,inset 0 0 0 11px rgba(246,195,92,.4),0 14px 28px rgba(0,0,0,.5);
+  color:var(--gold2);gap:6px}
+#pack .pc-back svg{width:30%;fill:none;stroke:var(--gold);stroke-width:1.6;filter:drop-shadow(0 0 6px rgba(246,195,92,.6))}
+#pack .pc-emblem{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:62%;aspect-ratio:1;justify-content:center;border-radius:50%;border:1px solid rgba(246,195,92,.7);box-shadow:0 0 0 4px rgba(246,195,92,.12),inset 0 0 18px rgba(246,195,92,.15)}
+#pack .pc-emblem svg{width:46%}
+#pack .pc-back b{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:clamp(11px,1.6vw,18px);color:var(--gold2);letter-spacing:.04em}
+/* foil sheen across the back */
+#pack .pc-back::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,236,190,.28) 48%,rgba(255,255,255,.4) 50%,rgba(255,236,190,.2) 52%,transparent 65%) 0 0/260% 100%;animation:gxSheen 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes gxSheen{0%,40%{background-position:130% 0}100%{background-position:-60% 0}}
+
+/* charge: the card lifts and light leaks around its edges in the rarity colour (no shaking) */
+#pack .pk-card.charge{transform:translateY(-10px) scale(1.06);z-index:20!important}
+#pack .pk-card.charge .pc-back{animation:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 6px #160f3a,inset 0 0 0 7px rgba(246,195,92,.85),0 0 0 2px var(--tease,var(--rc)),0 0 26px 6px var(--tease,var(--rc)),0 0 70px 18px color-mix(in srgb,var(--tease,var(--rc)) 55%,transparent);filter:none}
+#pack .pk-card.charge .pc-inner{animation:gxHover 1.1s ease-in-out infinite}
+@keyframes gxHover{50%{transform:rotateY(8deg) rotateX(4deg)}}
+#pack .pk-card.charge.gold .pc-back{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 0 0 6px #160f3a,inset 0 0 0 7px #ffe9a8,0 0 0 2px #fff,0 0 34px 10px var(--rc),0 0 100px 30px color-mix(in srgb,var(--rc) 60%,transparent);filter:brightness(1.15)}
+#pack .pk-card.charge.gold .pc-inner{animation-duration:.5s}
+#pack .pk-card.flip{transform:none}
+#pack .pk-card.flip .pc-inner{animation:none}
+/* a flash of light on the card the moment it turns */
+#pack .pk-card::after{content:'';position:absolute;inset:-30%;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#fff,color-mix(in srgb,var(--rc) 70%,#fff) 35%,transparent 70%);opacity:0;z-index:3}
+#pack .pk-card.flip::after{animation:gxCardFlash .7s ease-out .12s}
+@keyframes gxCardFlash{0%{opacity:0;transform:scale(.4)}25%{opacity:.95}100%{opacity:0;transform:scale(1.3)}}
+#pack .pk-card.r-R.flip::after{animation-duration:.45s}
+
+/* front: the art fills the card, a metal frame by rarity, name on a dark plate */
+#pack .pc-front{background:radial-gradient(85% 60% at 50% 34%,color-mix(in srgb,var(--rc) 70%,#fff) 0%,color-mix(in srgb,var(--rc) 55%,#1a1040) 38%,#0e0a26 88%);box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 22px color-mix(in srgb,var(--rc) 45%,transparent)}
+#pack .pc-front::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:3px;z-index:4;pointer-events:none;
+  background:linear-gradient(160deg,#ffffff,#b8c6dc 30%,#eef4ff 50%,#93a3bd 75%,#ffffff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#pack .pk-card.r-SR .pc-front::before{background:linear-gradient(160deg,#f3e8ff,#9a6bff 30%,#e5d3ff 50%,#6b3fd6 75%,#f3e8ff)}
+#pack .pk-card.r-SSR .pc-front::before{padding:4px;background:linear-gradient(160deg,#fff7d6,#e0a83a 28%,#fff3c8 48%,#b9781f 72%,#ffe9a8)}
+#pack .pk-card.r-UR .pc-front::before{padding:4px;background:conic-gradient(from var(--gx-ang),#ff9ad5,#ffe08a,#9ee7ff,#c7a6ff,#ff9ad5);animation:gxSpin 3s linear infinite}
+@keyframes gxSpin{to{--gx-ang:360deg}}
+#pack .pk-card.r-SSR .pc-front{box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 30px rgba(246,195,92,.6),0 0 70px rgba(246,195,92,.35)}
+#pack .pk-card.r-UR .pc-front{box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 30px rgba(255,154,213,.55),0 0 80px rgba(158,231,255,.35)}
+#pack .pc-front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+#pack .pc-front::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(160deg,rgba(8,5,24,.7) 0%,rgba(8,5,24,0) 26%)}
+#pack .pc-foot{padding:22% 6px 8px;background:linear-gradient(180deg,rgba(12,8,32,0) 0%,rgba(12,8,32,.92) 22%,#0c0820 100%);color:#fff;z-index:2;gap:2px}
+#pack .pc-foot b{font-size:clamp(10px,1.3vw,15px);font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#pack .pc-foot small{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;font-size:9px;padding:0 6px;border-radius:999px}
+#pack .pc-foot small:not(:empty){letter-spacing:.02em}
+#pack .pc-stars i{filter:drop-shadow(0 0 3px rgba(246,195,92,.8))}
+/* rarity letters: bold italic serif in metal */
+#pack .pc-rar{left:9px;top:6px;z-index:3;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-style:italic;letter-spacing:-.02em;-webkit-text-stroke:0;
+  background:linear-gradient(180deg,#ffffff,#c9d8ee 55%,#8ea3c4);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7)) drop-shadow(0 0 8px color-mix(in srgb,var(--rc) 80%,transparent))}
+#pack .pk-card.r-SR .pc-rar{background-image:linear-gradient(180deg,#ffffff,#d7bfff 50%,#8b5cf6)}
+#pack .pk-card.r-SSR .pc-rar{background-image:linear-gradient(180deg,#fffbe6,#ffd76a 45%,#c9861d 70%,#fff0b8)}
+#pack .pk-card.r-UR .pc-rar{background-image:linear-gradient(100deg,#ff9ad5,#ffe08a 30%,#9ee7ff 60%,#c7a6ff 90%);background-size:200% 100%;animation:gxPrism 3s linear infinite}
+@keyframes gxPrism{to{background-position:-200% 0}}
+/* holo shine on the revealed rare cards */
+#pack .pc-shine{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0}
+#pack .pk-card.flip .pc-ring{display:none}
+
+/* done: the spread settles and gently floats; rare cards rise a little above the rest */
+#pack.revealed .pk-card{animation:gxFloat 4s ease-in-out infinite;animation-delay:calc(var(--fi,0) * -.37s)}
+@keyframes gxFloat{50%{translate:0 -5px}}
+#pack.revealed .pk-card:is(.r-SSR,.r-UR){z-index:5}
+
+/* buttons on the stage: glass with a gold hairline */
+#pack .pk-actions .btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px)}
+#pack .pk-actions .btn-primary{box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 10px 30px rgba(255,79,154,.35)}
+#pack .pk-actions .pk-again{box-shadow:0 0 0 1px rgba(255,243,200,.6) inset,0 10px 30px rgba(246,195,92,.3)}
+
+/* ---------- cut-in: cinematic ---------- */
+#pack .pk-cut{background:#05030f}
+#pack .ci-bg{background:radial-gradient(90% 90% at 66% 46%,color-mix(in srgb,var(--rc) 60%,#1a0f3e) 0%,color-mix(in srgb,var(--rc) 22%,#0e0826) 45%,#05030f 85%)}
+#pack .pk-cut[data-rar=SSR] .ci-bg{background:radial-gradient(90% 90% at 66% 46%,#a0631a 0%,#4a1f3c 42%,#0b0518 85%)}
+#pack .pk-cut[data-rar=UR] .ci-bg{background:radial-gradient(90% 90% at 66% 46%,#a3418b 0%,#2c2a6e 45%,#060414 85%)}
+#pack .ci-band,#pack .ci-lines{display:none}
+/* speed lines radiating from behind her */
+#pack .ci-speed{position:absolute;left:66%;top:46%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.0) 0deg 2.2deg,rgba(255,255,255,.55) 2.4deg 2.6deg,rgba(255,255,255,0) 2.8deg 5.1deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 9%,#000 22%,#000 60%,transparent 100%);mask:radial-gradient(closest-side,transparent 9%,#000 22%,#000 60%,transparent 100%)}
+#pack .pk-cut.go .ci-speed{animation:gxSpeed 1.1s cubic-bezier(.16,1,.3,1) forwards,gxSpeedSpin 14s linear infinite}
+@keyframes gxSpeed{0%{opacity:0;scale:.5}20%{opacity:.9}100%{opacity:.28;scale:1}}
+@keyframes gxSpeedSpin{to{rotate:360deg}}
+#pack .ci-halo{position:absolute;left:66%;top:44%;width:min(110vh,90vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(255,255,255,.75),color-mix(in srgb,var(--rc) 70%,#fff) 30%,color-mix(in srgb,var(--rc) 25%,transparent) 60%,transparent)}
+#pack .pk-cut.go .ci-halo{animation:gxHalo .9s ease-out .15s forwards,gxBreath 4s ease-in-out 1.1s infinite}
+@keyframes gxHalo{from{opacity:0;scale:.3}to{opacity:.75;scale:1}}
+/* letterbox bars */
+#pack .ci-bar{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:5;transform:scaleY(0);pointer-events:none}
+#pack .ci-bar.t{top:0;transform-origin:top}#pack .ci-bar.b{bottom:0;transform-origin:bottom}
+#pack .pk-cut.go .ci-bar{animation:gxBar .5s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes gxBar{to{transform:scaleY(1)}}
+#pack .ci-bloom{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;background:radial-gradient(circle at 66% 46%,#fff 0%,color-mix(in srgb,var(--rc) 60%,#fff) 30%,transparent 75%)}
+#pack .pk-cut.go .ci-bloom{animation:gxBloom .75s ease-out .18s}
+@keyframes gxBloom{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+/* her: slides in, then a slow push-in */
+#pack .ci-img{right:4%;bottom:-48%;height:137%;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 22px color-mix(in srgb,var(--rc) 75%,#fff));transform:translateX(18%) scale(1.04);opacity:0;z-index:3}
+#pack .ci-img.pose{bottom:2%;height:94%;right:3%}
+#pack .pk-cut.go .ci-img{animation:gxHerIn .8s cubic-bezier(.16,1,.3,1) .2s forwards,gxPush 6s ease-out 1s forwards}
+@keyframes gxHerIn{to{transform:translateX(0) scale(1);opacity:1}}
+@keyframes gxPush{from{transform:translateX(0) scale(1)}to{transform:translateX(-1%) scale(1.04)}}
+/* name plate */
+#pack .ci-text{left:0;top:auto;bottom:9vh;width:min(62%,760px);transform:none;gap:6px;padding:7vh 6% 5vh;z-index:4;
+  background:linear-gradient(90deg,rgba(6,3,18,.9) 0%,rgba(6,3,18,.72) 55%,transparent);-webkit-mask:linear-gradient(180deg,transparent 0,#000 40%);mask:linear-gradient(180deg,transparent 0,#000 40%);opacity:0}
+#pack .ci-text::before{content:'';position:absolute;left:6%;right:20%;top:5vh;height:1px;background:linear-gradient(90deg,var(--gold),rgba(246,195,92,0))}
+#pack .pk-cut.go .ci-text{animation:gxPlate .5s cubic-bezier(.16,1,.3,1) .35s forwards}
+@keyframes gxPlate{from{opacity:0;translate:-30px 0}to{opacity:1;translate:0 0}}
+#pack .ci-rar{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-style:italic;font-size:min(130px,20vw);letter-spacing:-.03em;-webkit-text-stroke:0;line-height:.86;
+  background:linear-gradient(180deg,#ffffff,#d7e4f5 50%,#8ea3c4);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(0,0,0,.35)) drop-shadow(0 0 18px color-mix(in srgb,var(--rc) 80%,transparent));transform:translateX(-24px);opacity:0}
+#pack .pk-cut[data-rar=SR] .ci-rar{background-image:linear-gradient(180deg,#ffffff,#dcc6ff 45%,#8b5cf6)}
+#pack .pk-cut[data-rar=SSR] .ci-rar{background-image:linear-gradient(180deg,#fffbe6 0%,#ffd76a 40%,#c9861d 68%,#fff0b8 100%)}
+#pack .pk-cut[data-rar=UR] .ci-rar{background-image:linear-gradient(100deg,#ff9ad5,#ffe08a 30%,#9ee7ff 60%,#c7a6ff 90%,#ff9ad5);background-size:200% 100%}
+#pack .pk-cut.go .ci-rar{animation:gxRarIn .55s cubic-bezier(.16,1,.3,1) .45s forwards}
+#pack .pk-cut.go[data-rar=UR] .ci-rar{animation:gxRarIn .55s cubic-bezier(.16,1,.3,1) .45s forwards,gxPrism 3s linear 1s infinite}
+@keyframes gxRarIn{from{opacity:0;transform:translateX(-24px);letter-spacing:.2em}to{opacity:1;transform:none;letter-spacing:-.03em}}
+#pack .ci-rule{display:block;width:min(300px,50vw);height:2px;margin:4px 0 2px;background:linear-gradient(90deg,var(--gold2),var(--gold) 40%,transparent);transform:scaleX(0);transform-origin:left}
+#pack .pk-cut.go .ci-rule{animation:gxRule .6s cubic-bezier(.16,1,.3,1) .62s forwards}
+@keyframes gxRule{to{transform:scaleX(1)}}
+#pack .ci-stars i{width:24px;height:24px;filter:drop-shadow(0 0 6px rgba(246,195,92,.9))}
+#pack .pk-cut.go .ci-stars i{animation:gxStar .4s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes gxStar{0%{opacity:0;transform:scale(0) rotate(-40deg)}60%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}
+#pack .ci-text b{color:#fff;font-size:min(40px,6.6vw);letter-spacing:.005em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#pack .ci-text small{color:rgba(255,255,255,.7);font-weight:700}
+#pack .pk-cut.go .ci-text b{animation:gxName .55s cubic-bezier(.16,1,.3,1) .62s forwards}
+@keyframes gxName{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#pack .ci-new{left:auto;right:6%;top:calc(9vh + 18px);padding:6px 16px 7px;border-radius:999px;background:linear-gradient(180deg,#ff6fae,#e1357f);font-family:Georgia,serif;font-style:italic;font-size:20px;letter-spacing:.02em;transform:scale(0);box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 6px 22px rgba(255,79,154,.55);z-index:6}
+#pack .pk-cut.go .ci-new{animation:gxNew .5s cubic-bezier(.2,1.5,.4,1) 1s forwards}
+@keyframes gxNew{to{transform:scale(1)}}
+#pack .ci-tap{bottom:calc(4.5vh - .7em);z-index:6;font-weight:700;color:rgba(255,255,255,.75);text-shadow:none;letter-spacing:.02em}
+#pack .pk-cut.out{animation:gxCutOut .32s cubic-bezier(.4,0,1,1) forwards}
+@keyframes gxCutOut{to{opacity:0;scale:1.04}}
+@media (max-width:760px){
+  #pack .ci-img{right:-20%;bottom:-34%;height:120%}
+  #pack .ci-img.pose{right:-8%;bottom:14%;height:70%}
+  #pack .ci-text{width:100%;padding:5vh 6% 4vh}
+  #pack .ci-new{font-size:16px}
+  #pack .ci-bar{height:7vh}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #pack .pk-rays,#pack .pc-back::after,#pack.revealed .pk-card,#pack .pk-card.charge .pc-inner,#pack .ci-speed,#pack .pk-card.r-UR .pc-front::before{animation:none!important}
+  #pack .pk-cards.shuffle .pk-card{animation:none!important}
+  #pack .pk-card.lit::before{animation:none;opacity:calc(var(--ga) * .35)}
+  #pack .gx-shock{display:none}
+}
+
+/* the pillar grows with a GPU scale instead of animating its height (no repaint of the big glow each frame) */
+#pack .pk-beam{height:120vh;transform:translateX(-50%) scaleY(0);transform-origin:50% 100%;will-change:transform,opacity}
+#pack .pk-beam.on{animation:gxBeam .7s cubic-bezier(.2,.8,.3,1) forwards}
+#pack .pk-beam.b-SSR.on,#pack .pk-beam.b-UR.on{animation:gxBeam .9s cubic-bezier(.2,.8,.3,1) forwards}
+#pack .pk-beam.on.fade,#pack .pk-beam.b-SSR.on.fade,#pack .pk-beam.b-UR.on.fade{animation:gxBeamOut .5s ease forwards}
+@keyframes gxBeam{0%{transform:translateX(-50%) scaleY(0);opacity:0}20%{opacity:1}100%{transform:translateX(-50%) scaleY(1);opacity:1}}
+@keyframes gxBeamOut{from{transform:translateX(-50%) scaleY(1);opacity:1}to{transform:translateX(-50%) scaleY(1);opacity:0}}
+@media (max-width:520px){#pack .pk-actions{flex-wrap:wrap;justify-content:center;max-width:94vw}#pack .pk-actions .btn-primary.big{padding-left:22px;padding-right:22px}}
+
+/* ---------- pack card backs: one colour per rarity, the girl's tag under the seal ---------- */
+#pack .pk-card:is([data-rar=R],.r-R) .pc-back{background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.75),transparent 55%),linear-gradient(160deg,#f7fbff,#c3d8ee 55%,#8fb0d0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 0 0 6px #e4eef9,inset 0 0 0 7px rgba(70,104,142,.5),0 12px 24px rgba(40,70,110,.3);color:#2c4866}
+#pack .pk-card:is([data-rar=SR],.r-SR) .pc-back{background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.7),transparent 55%),linear-gradient(160deg,#f7f0ff,#b996f0 50%,#6a48bf);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 0 0 6px #5a3aa6,inset 0 0 0 7px rgba(255,255,255,.7),0 12px 24px rgba(70,40,130,.35);color:#f3e9ff}
+#pack .pk-card:is([data-rar=SSR],.r-SSR) .pc-back{background:radial-gradient(circle at 50% 40%,#fffbe0,transparent 52%),linear-gradient(160deg,#fff3b8,#f2bd44 50%,#a6671a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 0 0 6px #8a5410,inset 0 0 0 7px #ffe9a0,0 12px 28px rgba(160,100,20,.45),0 0 26px rgba(246,195,92,.45);color:#fff8dc}
+#pack .pk-card:is([data-rar=UR],.r-UR) .pc-back{background:radial-gradient(circle at 50% 40%,#ffffff,transparent 50%),linear-gradient(125deg,#ffcbe9,#fff0b3 22%,#bff5ff 46%,#dcc8ff 70%,#ffb9e2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 0 0 6px #ff8fd0,inset 0 0 0 7px #fff,0 12px 28px rgba(120,60,160,.35),0 0 28px rgba(255,154,213,.55),0 0 60px rgba(158,231,255,.4);color:#6a2b5e}
+#pack .pk-card:is([data-rar=UR],.r-UR) .pc-back::after{opacity:.9;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 46%,rgba(190,250,255,.55) 52%,rgba(255,200,240,.5) 58%,transparent 70%) 0 0/260% 100%}
+/* the seal: the heart is replaced by the rarity's own monogram */
+#pack .pk-card:is([data-rar],[class*=r-]) .pc-emblem svg{display:none}
+#pack .pk-card:is([data-rar],[class*=r-]) .pc-emblem::before{font:italic 800 clamp(20px,3.4vw,38px)/1 Georgia,'Times New Roman',serif;letter-spacing:.02em;color:inherit;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+#pack .pk-card:is([data-rar=R],.r-R) .pc-emblem::before{content:'R'}
+#pack .pk-card:is([data-rar=SR],.r-SR) .pc-emblem::before{content:'SR'}
+#pack .pk-card:is([data-rar=SSR],.r-SSR) .pc-emblem::before{content:'SSR'}
+#pack .pk-card:is([data-rar=UR],.r-UR) .pc-emblem::before{content:'UR'}
+#pack .pk-card:is([data-rar],[class*=r-]) .pc-emblem{border-color:currentColor;box-shadow:0 0 0 4px rgba(255,255,255,.22),inset 0 0 18px rgba(255,255,255,.35)}
+
+/* owner tag: Aoi gold, Rin crimson, Mio pink */
+.pk-owner{position:absolute;left:50%;bottom:8%;translate:-50% 0;z-index:3;padding:2px 10px;border-radius:999px;background:var(--oc,#8a7a8a);color:#fff;font-size:clamp(9px,1.2vw,11px);font-weight:800;letter-spacing:.06em;line-height:1.5;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.25);pointer-events:none}
+.pk-card[data-owner=aoi] .pk-owner{--oc:#c8932a}
+.pk-card[data-owner=rin] .pk-owner{--oc:#b3122e}
+.pk-card[data-owner=mio] .pk-owner{--oc:#e0559a}
+.pc-front .pk-owner{left:auto;right:6px;bottom:auto;top:6px;translate:none}
+/* rarity backs: the name is on the owner tag already, so the seal shows only the monogram */
+#pack .pk-card:is([data-rar],[class*=r-]) .pc-emblem b{display:none}
+#pack .pk-card:is([data-rar=SSR],.r-SSR) .pc-emblem::before{color:#6b3a00;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+#pack .pk-card:is([data-rar=SR],.r-SR) .pc-emblem::before{color:#fff;text-shadow:0 1px 2px rgba(40,10,80,.35)}
+
+/* one shared printed card back: no rarity or owner shows until the flip (the charge glow is the only tease) */
+#pack .pk-card .pc-back{background:#a51d4f url(../cards/back.webp) center/100% 100% no-repeat!important}
+#pack .pk-card:not(.charge) .pc-back{box-shadow:0 8px 20px rgba(0,0,0,.35)!important}
+#pack .pk-card .pc-back::after{display:none}
+/* the owner's rarity frames (cards/frame-*.webp): art sits in the window, name sits on the plate */
+#pack .pc-front{background:#120a22}
+#pack .pc-front::before,#pack .pc-front::after{display:none}
+#pack .pc-front img{inset:14.9% 14.7% 18.2%;width:70.6%;height:66.9%;filter:none}
+#pack .pc-frame{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(../cards/frame-r.webp) center/100% 100% no-repeat}
+#pack .r-SR .pc-frame{background-image:url(../cards/frame-sr.webp)}
+#pack .r-SSR .pc-frame{background-image:url(../cards/frame-ssr.webp)}
+#pack .r-UR .pc-frame{background-image:url(../cards/frame-ur.webp)}
+#pack .pc-foot{position:absolute;left:22%;right:22%;bottom:5.5%;top:auto;height:8.5%;padding:0;background:none;justify-content:center;z-index:3;flex-direction:column;align-items:center}
+#pack .pc-foot b{font-size:clamp(8px,1vw,12px);line-height:1.05;color:#3a1830;text-shadow:0 1px 0 rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#pack .pc-foot small,#pack .pc-stars{display:none}
+#pack .pc-rar{top:4%;left:50%;translate:-50% 0;z-index:3;font-size:clamp(10px,1.2vw,16px)}
+#pack .pc-rar{display:none}
+#pack .pc-front img{background:radial-gradient(90% 70% at 50% 35%,#fff 0%,color-mix(in srgb,var(--rc) 35%,#fff) 60%,color-mix(in srgb,var(--rc) 60%,#2a1440) 100%);object-fit:contain;object-position:50% 100%}
+#pack .pc-front img{inset:14.9% 14.7% 15.5%;height:69.6%}
+/* foil wrapper art: one image split across the tear strip (top 15%) and the body */
+#pack .pk-pack{aspect-ratio:480/810}
+#pack .pk-top,#pack .pk-body{background:url(../packs/pack-1.webp) no-repeat!important;box-shadow:none;border-radius:0}
+#pack .pk-top{background-size:100% 666.67%!important;background-position:50% 0!important}
+#pack .pk-body{background-size:100% 117.65%!important;background-position:50% 100%!important}
+#pack .pk-pack.hot .pk-body{box-shadow:none}
+#pack .pk-body>:not(.pk-holo):not(.pk-glare),#pack .pk-top>*{display:none}
+#pack .pk-holo{mix-blend-mode:overlay;opacity:.5}
+#pack .pk-n3 .pk-top,#pack .pk-n3 .pk-body{background-image:url(../packs/pack-3.webp)!important}
+#pack .pk-n10 .pk-top,#pack .pk-n10 .pk-body{background-image:url(../packs/pack-10.webp)!important}
+#pack[data-theme] .pk-body::after{display:none}
+/* card art v2: thighs-up framing over a themed scene; full gacha art (already a scene) just fills the window */
+#pack .pc-front img{object-fit:cover!important;object-position:50% 6%!important;background:url(../bg/classroom-sunset.webp) center/cover!important;filter:none}
+#pack[data-theme=swim] .pc-front img{background-image:url(../bg/beach-day.webp)!important}
+#pack[data-theme=night] .pc-front img{background-image:url(../bg/apartment-night.webp)!important}
+#pack .pc-front::after{display:block!important;content:'';position:absolute;inset:14.9% 14.7% 15.5%;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(20,8,30,.35)),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(20,8,30,.35))}
+/* engraved name on the plate */
+#pack .pc-foot b{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-style:normal;letter-spacing:.04em;text-transform:uppercase;font-size:clamp(7px,.82vw,11px);color:#6b4a1c;
+  background:linear-gradient(180deg,#4a2f0e 0%,#7a5520 45%,#3d2608 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:0 1px 0 rgba(255,240,200,.55),0 -1px 0 rgba(40,20,0,.35);filter:drop-shadow(0 1px 0 rgba(255,236,190,.6))}
+#pack .r-R .pc-foot b{background-image:linear-gradient(180deg,#3a3a46,#6a6a78 45%,#2c2c36);filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+#pack .pc-front img{object-view-box:inset(3% 16% 44% 16%);object-position:50% 50%!important}
+#pack .pc-front img[src*="/gacha/"],#pack .pc-front img[src*="gacha-"]{object-view-box:none}
+#pack .pc-foot{left:20%;right:20%}
+#pack .pc-foot b{text-transform:none;letter-spacing:.01em;font-size:clamp(8px,.9vw,12px);white-space:normal;line-height:1;text-align:center;
+  background-image:linear-gradient(180deg,#5a3608,#8a5d1a 50%,#4a2a04)!important;filter:drop-shadow(0 1px 0 rgba(255,238,190,.85)) drop-shadow(0 -.5px 0 rgba(60,30,0,.5))}
+#pack .r-R .pc-foot b{background-image:linear-gradient(180deg,#2a2a36,#565664 50%,#1e1e28)!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -.5px 0 rgba(0,0,0,.4))}
+#pack .pc-front img{inset:14.9% 14.7% 13%;height:72.1%}
+#pack .pc-front::after{inset:14.9% 14.7% 13%}
+#pack .pc-foot b{white-space:nowrap}
+#pack .pc-foot b.long{font-size:clamp(6px,.66vw,9px);letter-spacing:0}
+/* name sits inside the plate, not the border below it */
+#pack .pc-foot{bottom:7.6%;height:6.6%}
+#pack .ci-img{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--rc) 75%,#fff))}
+
+/* ---------- Sweep 1 (Hikari): pack-tear shake, clean tear, rarity burst, hanko slam ---------- */
+/* shake ramps up: amplitude --sk (set per rarity in openPack); individual props so tilt's transform is untouched */
+#pack .pk-pack.shake .pk-tilt{animation:gxShake .46s linear both}
+@keyframes gxShake{
+  0%{translate:0 0;rotate:0deg}
+  10%{translate:calc(var(--sk) * -.15) 0;rotate:-.3deg}  20%{translate:calc(var(--sk) * .25) calc(var(--sk) * .1);rotate:.5deg}
+  30%{translate:calc(var(--sk) * -.4) 0;rotate:-.8deg}   40%{translate:calc(var(--sk) * .55) calc(var(--sk) * -.12);rotate:1.1deg}
+  50%{translate:calc(var(--sk) * -.7) 0;rotate:-1.4deg}  60%{translate:calc(var(--sk) * .8) calc(var(--sk) * .15);rotate:1.7deg}
+  70%{translate:calc(var(--sk) * -.9) 0;rotate:-2deg}    80%{translate:var(--sk) calc(var(--sk) * -.15);rotate:2.3deg}
+  90%{translate:calc(var(--sk) * -1) 0;rotate:-2.6deg}   100%{translate:calc(var(--sk) * .6) 0;rotate:1.5deg}
+}
+/* clean tear: the strip is the top 15% plus a zigzag of teeth reaching down to 18% (same artwork, no mask, so no see-through). The body gets the matching zigzag only once torn. */
+#pack .pk-top{height:18%;-webkit-mask:none;mask:none;background-size:100% 555.56%!important;
+  clip-path:polygon(0 0,100% 0,100% 83.3%,95% 100%,90% 83.3%,85% 100%,80% 83.3%,75% 100%,70% 83.3%,65% 100%,60% 83.3%,55% 100%,50% 83.3%,45% 100%,40% 83.3%,35% 100%,30% 83.3%,25% 100%,20% 83.3%,15% 100%,10% 83.3%,5% 100%,0 83.3%)}
+#pack .pk-pack.torn .pk-body{clip-path:polygon(0 0,5% 3.53%,10% 0,15% 3.53%,20% 0,25% 3.53%,30% 0,35% 3.53%,40% 0,45% 3.53%,50% 0,55% 3.53%,60% 0,65% 3.53%,70% 0,75% 3.53%,80% 0,85% 3.53%,90% 0,95% 3.53%,100% 0,100% 100%,0 100%)}
+#pack .pk-pack.torn .pk-top{transform-origin:0 100%;animation:gxTearOff .9s cubic-bezier(.3,.1,.4,1) forwards}
+@keyframes gxTearOff{0%{transform:none;opacity:1}16%{transform:rotate(-10deg) translate(-6px,-14px);opacity:1}45%{transform:translate(28%,-130%) rotate(24deg);opacity:1}100%{transform:translate(60%,70%) rotate(78deg);opacity:0}}
+/* body falls away after the cards come out (it was already doing so via .gone) */
+#pack .pk-pack.gone .pk-body{transform:translateY(60%) rotate(5deg) scale(.94)}
+/* a soft ground shadow so the masked pack still sits on the stage */
+/* burst rings */
+.pk-burst{position:absolute;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;pointer-events:none;opacity:0;background:var(--bc);
+  -webkit-mask:radial-gradient(closest-side,transparent 52%,#000 60%,#000 90%,transparent 97%);mask:radial-gradient(closest-side,transparent 52%,#000 60%,#000 90%,transparent 97%);
+  animation:gxBurst .8s cubic-bezier(.1,.7,.3,1) both;will-change:transform,opacity}
+.pk-burst.b-SSR{background:radial-gradient(closest-side,#fff,#ffd45a)}
+.pk-burst.b-UR{background:conic-gradient(#ff9ad5,#ffe08a,#9ee7ff,#c7a6ff,#ff9ad5)}
+@keyframes gxBurst{0%{transform:scale(.15);opacity:1}60%{opacity:1}100%{transform:scale(3.6);opacity:0}}
+/* hanko: slam from 2.5x with overshoot, 4px screen shake, ink ring; all under 450ms */
+.seal.wet{animation:gxSlam .4s cubic-bezier(.2,.7,.3,1) both}
+@keyframes gxSlam{0%{transform:rotate(-12deg) scale(2.5);opacity:0}30%{transform:rotate(-12deg) scale(.88);opacity:1}55%{transform:rotate(-12deg) scale(1.1)}78%{transform:rotate(-12deg) scale(.97)}100%{transform:rotate(-12deg) scale(1);opacity:.9}}
+.ink-ring{animation:gxInkRing .45s cubic-bezier(.1,.7,.3,1) forwards;border-width:4px}
+@keyframes gxInkRing{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.r-card.thud,.sheet.thud{animation:gxThud .3s linear}
+@keyframes gxThud{0%{transform:translateY(0)}15%{transform:translate(-4px,4px)}35%{transform:translate(4px,-3px)}55%{transform:translate(-3px,2px)}75%{transform:translate(2px,-1px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  #pack .pk-pack.shake .pk-tilt,.pk-burst{animation:none}.pk-burst{display:none}
+  .seal.wet{animation:none}.ink-ring{animation:none;opacity:0}.r-card.thud,.sheet.thud{animation:none}
+  #pack .pk-pack.torn .pk-top{animation-duration:.01s}
+}
+#pack .pk-shards i.pk-burst{display:block}
+
+
+/* ---------- Sweep 2 (Hikari): UR moment, shine sweep, 3D flip lift, tag feedback ---------- */
+/* UR moment: the stage dims (the other cards sink with it), then a rainbow shockwave leaves the card */
+#pack .gx-dim{position:absolute;inset:0;z-index:1;background:rgba(2,0,10,.82);opacity:0;transition:opacity .38s ease;pointer-events:none}
+#pack .gx-dim.on{opacity:1}
+#pack .pk-cards.ur-on .pk-card:not(.charge):not(.flip){opacity:.22;transition:opacity .38s ease,transform .75s cubic-bezier(.16,1,.3,1)}
+#pack .gx-urring{position:absolute;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;z-index:8;opacity:0;
+  background:conic-gradient(#ff7ad9,#ffe08a,#7fe3ff,#c48bff,#ff7ad9);
+  -webkit-mask:radial-gradient(closest-side,transparent 74%,#000 80%,#000 92%,transparent 98%);mask:radial-gradient(closest-side,transparent 74%,#000 80%,#000 92%,transparent 98%);
+  animation:gxUrRing .95s cubic-bezier(.12,.6,.25,1) both;will-change:transform,opacity}
+@keyframes gxUrRing{0%{transform:scale(.2) rotate(0);opacity:1}55%{opacity:.95}100%{transform:scale(8) rotate(60deg);opacity:0}}
+/* shine: a bright band sweeps once across SSR/UR cards after the flip, then every few seconds (transform only) */
+#pack .pk-card.flip:is(.r-SSR,.r-UR) .pc-shine{opacity:1;background:none;mix-blend-mode:normal;animation:none;overflow:hidden}
+#pack .pc-shine::before{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:45%;opacity:0;transform:translateX(-160%) skewX(-18deg);
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.8) 50%,transparent)}
+#pack .pk-card.r-UR .pc-shine::before{background:linear-gradient(100deg,transparent,rgba(255,130,210,.55) 28%,rgba(255,255,255,.9) 50%,rgba(130,230,255,.55) 72%,transparent)}
+#pack .pk-card.flip:is(.r-SSR,.r-UR) .pc-shine::before{animation:gxShineSweep 3.6s ease-in-out .55s infinite}
+@keyframes gxShineSweep{0%{transform:translateX(-160%) skewX(-18deg);opacity:1}26%{transform:translateX(330%) skewX(-18deg);opacity:1}26.1%,100%{transform:translateX(330%) skewX(-18deg);opacity:0}}
+/* flip: a springy turn with a small lift (individual props, so the rotateY transition is untouched) */
+#pack .pk-card.flip .pc-inner{transition:transform .65s cubic-bezier(.3,1.2,.4,1);animation:gxFlipLift .65s cubic-bezier(.3,.8,.3,1)}
+@keyframes gxFlipLift{40%{translate:0 -14px;scale:1.08}}
+/* tags: NEW! pops with a ring, a duplicate shows a coin refund that floats up */
+#pack .pk-card.flip .pc-tag{animation:gxTagPop .5s cubic-bezier(.2,1.6,.4,1) .45s both}
+@keyframes gxTagPop{0%{transform:scale(0) rotate(-14deg);opacity:0}100%{transform:none;opacity:1}}
+#pack .pc-tag.is-new{background:linear-gradient(180deg,#ff6fae,#e1357f);border-color:#fff}
+#pack .pc-tag.is-new::before{content:'';position:absolute;inset:-2px;border-radius:inherit;border:2px solid #ff9ad5;opacity:0}
+#pack .pk-card.flip .pc-tag.is-new::before{animation:gxTagRing .8s ease-out .5s both}
+@keyframes gxTagRing{0%{transform:scale(1);opacity:.95}100%{transform:scale(2.1,2.6);opacity:0}}
+#pack .pc-tag.is-dupe{background:linear-gradient(180deg,#ffe08a,#e0a83a);border-color:#fff3c8;color:#3a2200}
+#pack .pc-tag.is-dupe::after{content:attr(data-t);position:absolute;left:0;right:0;bottom:100%;text-align:center;color:#ffe08a;text-shadow:0 1px 2px #000;opacity:0}
+#pack .pk-card.flip .pc-tag.is-dupe::after{animation:gxCoinRise 1.2s ease-out .7s both}
+@keyframes gxCoinRise{0%{transform:translateY(4px);opacity:0}25%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
+/* rarity chip: pops in on flip; SSR/UR get a gold / rainbow chip that pulses (the !important text gradients in cards.css are overridden on purpose) */
+#pack .pk-card.flip .pc-rar{animation:gxRarPop .45s cubic-bezier(.2,1.6,.4,1) .35s both!important;transform-origin:0 100%}
+#pack .pk-card.flip.r-SSR .pc-rar{background:linear-gradient(180deg,#ffe9a0,#e0a83a)!important;color:#3a2200;-webkit-text-fill-color:#3a2200!important;border-color:#fff3c8;animation:gxRarPop .45s cubic-bezier(.2,1.6,.4,1) .35s both,gxRarPulse 1.6s ease-in-out .9s 3!important}
+#pack .pk-card.flip.r-UR .pc-rar{background:linear-gradient(100deg,#ff9ad5,#ffe08a,#9ee7ff,#c7a6ff)!important;color:#2a0c3a;-webkit-text-fill-color:#2a0c3a!important;border-color:#fff;animation:gxRarPop .45s cubic-bezier(.2,1.6,.4,1) .35s both,gxRarPulse 1.6s ease-in-out .9s 3!important}
+@keyframes gxRarPop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+@keyframes gxRarPulse{50%{transform:scale(1.18)}}
+/* pity line (display only) where the hint was, once the spread is shown */
+#pack .pk-hint.gx-note{color:#ffe08a;animation:gxRarPop .5s cubic-bezier(.2,1.6,.4,1) both}
+@media (prefers-reduced-motion:reduce){
+  #pack .gx-dim,#pack .pk-cards.ur-on .pk-card:not(.charge){transition:none}.pk-burst,#pack .gx-urring{display:none}
+  #pack .pk-card.flip .pc-inner,#pack .pk-card.flip .pc-tag,#pack .pc-tag::before,#pack .pc-tag::after,#pack .pc-shine::before,#pack .pk-hint.gx-note{animation:none!important}
+  #pack .pk-card.flip .pc-rar,#pack .pk-card.flip.r-SSR .pc-rar,#pack .pk-card.flip.r-UR .pc-rar{animation:none!important}
+  #pack .pk-card.flip:is(.r-SSR,.r-UR) .pc-shine::before{opacity:0}
+  #pack .pk-card.flip .pc-inner{transition-duration:.01s}
+}
+/* reduced motion: the global rule in game.css kills every animation, so anything that starts at opacity 0 and is animated in must show its end state */
+@media (prefers-reduced-motion:reduce){
+  #pack .pk-cut.go .ci-img,#pack .pk-cut.go .ci-text,#pack .pk-cut.go .ci-rar{opacity:1;transform:none;translate:none}
+  #pack .pk-cut.go .ci-halo{opacity:.5}
+  #pack .pk-cut.go .ci-icon,#pack .pk-cut.go .ci-bg,#pack .pk-cut.go .ci-stars i,#pack .pk-cut.go .ci-text b,#pack .pk-cut.go .ci-text small,#pack .pk-cut.go .ci-tap{opacity:1;transform:none}
+  #pack .pk-cut.go .ci-new{transform:rotate(-10deg)}#pack .pk-cut.go .ci-rule{transform:none}
+}

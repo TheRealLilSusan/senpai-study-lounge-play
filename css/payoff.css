@@ -1,0 +1,37 @@
+/* sweep 3: photo-developed moment, goals strip, Collect summary row */
+#devMoment{position:fixed;inset:0;z-index:58;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:radial-gradient(circle at 50% 40%,rgba(90,24,80,.9),rgba(16,5,22,.96));animation:fadeIn .3s}
+#devMoment.out{opacity:0;transition:opacity .3s}
+#devMoment .dm-title{font:800 clamp(22px,3vw,34px)/1.1 'M PLUS Rounded 1c',system-ui,sans-serif;color:#ffe6f2;text-shadow:0 2px 14px rgba(255,79,154,.7);letter-spacing:.04em}
+#devMoment .dm-frame{--ar:1.778;margin:0;width:min(760px,90vw,calc((100vh - 300px)*var(--ar) + 32px));padding:14px 14px 0;background:#fffdf6;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.55);transform:rotate(-1.2deg);transition:box-shadow .6s}
+#devMoment .dm-frame.joined{box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 60px rgba(255,170,220,.55)}
+#devMoment .dm-pic{position:relative;aspect-ratio:var(--ar);display:grid;grid-template:1fr 1fr/1fr 1fr;background:#efe7d6}
+#devMoment .dm-pc{display:block;background-size:200% 200%;background-repeat:no-repeat;will-change:transform}
+#devMoment .dm-milk{position:absolute;inset:0;background:#f4eee2;pointer-events:none;opacity:0;text-decoration:none}
+#devMoment figcaption{padding:10px 4px 14px;color:#3a1f33;text-align:center}
+#devMoment figcaption b{display:block;font-size:18px}
+#devMoment figcaption span{display:block;font-size:13px;color:#7a5a70;min-height:1.3em}
+#devMoment .dm-say,#devMoment .dm-go{opacity:0;transition:opacity .5s}
+#devMoment.shown .dm-say,#devMoment.shown .dm-go{opacity:1}
+#devMoment .dm-say{margin:0;max-width:min(640px,90vw);padding:10px 18px;border-radius:16px;background:rgba(255,255,255,.95);color:#3a1f33;font-weight:700;text-align:center}
+#devMoment .dm-say b{color:#e03a85;margin-right:6px}
+
+#goals{left:14px;top:112px;display:flex;gap:6px;transition:opacity .3s}
+#goals.gl-off{opacity:0;pointer-events:none;visibility:hidden}
+#goals .gl:focus-visible,#devMoment .dm-go:focus-visible{outline:3px solid #1f6fe0;outline-offset:3px;box-shadow:0 0 0 6px #fff}
+#goals .gl{display:flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:999px;border:2px solid var(--pk3);background:rgba(255,255,255,.92);color:var(--ink2);font:800 12px/1.2 'M PLUS Rounded 1c',system-ui,sans-serif;box-shadow:0 3px 10px rgba(60,20,50,.2);cursor:pointer}
+#goals .gl:hover{background:#fff;color:var(--ink)}
+#goals .gl i{width:10px;height:10px;border-radius:50%;background:#bbb}
+#goals .gl-cry i{background:#4fd0ff}#goals .gl-ur i{background:#ff7ad9}#goals .gl-ph i{background:#ffbe2e}#goals .gl-rs i{background:#5ad39b}#goals .gl-rv i{background:#ff8a5c}
+#goals .gl.near{border-color:#ffbe2e;color:#8a5200}
+@media (max-width:760px){#goals .gl:not(.gl-rs):not(.gl-rv){display:none}} /* phone: only the Resume / Review chips */
+
+#pack .pk-sum{position:relative;z-index:1;margin:0;display:flex;gap:10px;align-items:baseline;justify-content:center;color:#fff;font-weight:800}
+#pack .pk-sum b{padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.14);animation:gxRarPop .5s cubic-bezier(.2,1.6,.4,1) both}
+#pack .pk-sum.has-new b{background:linear-gradient(180deg,#ff86bd,#ff4f9a)}
+#pack .pk-sum span{opacity:.8;font-size:.9em}
+@media (prefers-reduced-motion:reduce){#devMoment,#pack .pk-sum b{animation:none}}
+/* banner photo piece: its own quarter of the photo, blurred past recognition, shown after the cards */
+#pieceMoment{position:fixed;inset:0;z-index:58;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 40%,rgba(90,24,80,.9),rgba(16,5,22,.96));animation:fadeIn .3s}
+#pieceMoment .pm-title{font:800 1.3rem 'M PLUS Rounded 1c',sans-serif}
+#pieceMoment .pm-frame{width:min(70vw,400px);aspect-ratio:16/9;overflow:hidden;border:6px solid #fffdf6;border-bottom-width:22px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:rotate(-3deg);background:#fffdf6}
+#pieceMoment .pm-frame i{display:block;width:100%;height:100%;background-size:200% 200%;filter:blur(2px)}

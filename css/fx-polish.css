@@ -1,0 +1,166 @@
+/* fx-polish: weightier hanko stamp, a polaroid that is shot then thrown onto the table, a card flip with
+   anticipation, hang time and a landing, and a cut-in whose RARITY slam lands on the pull sound.
+   Loaded last. Visual only: no game logic, class names or timings in the JS are changed.
+   Partner script: js/fx-polish.js (impact bursts, paper dent, flashes, landing sounds). */
+
+/* ======================================================================= hanko stamp
+   JS timeline (extras.js hankoOn): hover@0 · down@160 (hankoAir) · press@460 (hanko) · rock@560 · up@860 · gone@1300 */
+html body .hanko-tool{transition:none}
+html body .hanko-tool.hover{opacity:1;animation:fxHkLift .16s cubic-bezier(.2,.9,.3,1.25) forwards}
+html body .hanko-tool.down{animation:fxHkDrop .3s cubic-bezier(.7,0,.92,.5) forwards}
+html body .hanko-tool.press{animation:fxHkSquash .1s ease-out forwards}
+html body .hanko-tool.rock{animation:fxHkGrind .3s ease-in-out forwards}
+html body .hanko-tool.up{animation:fxHkPeel .44s cubic-bezier(.3,0,.2,1) forwards}
+/* wind-up: it rises and cocks back before it falls */
+@keyframes fxHkLift{from{opacity:0;transform:translateY(-120px) rotate(-6deg) scale(1.1)}to{opacity:1;transform:translateY(-190px) rotate(-15deg) scale(1.2)}}
+/* a last tiny lift, then it accelerates down and stretches with speed */
+@keyframes fxHkDrop{
+  0%{opacity:1;transform:translateY(-190px) rotate(-15deg) scale(1.2)}
+  18%{transform:translateY(-202px) rotate(-17deg) scale(1.22)}
+  84%{transform:translateY(-14px) rotate(-1deg) scale(.93,1.13)}
+  100%{opacity:1;transform:translateY(0) rotate(0) scale(.97,1.06)}}
+/* impact: squashes flat */
+@keyframes fxHkSquash{0%{opacity:1;transform:scale(.97,1.06)}35%{transform:scale(1.15,.8)}100%{opacity:1;transform:scale(1.08,.88)}}
+/* grinds the ink in with a small rock */
+@keyframes fxHkGrind{
+  0%{opacity:1;transform:scale(1.08,.88)}
+  30%{transform:rotate(-3.5deg) scale(1.06,.9)}
+  62%{transform:rotate(2.8deg) scale(1.05,.92)}
+  85%{transform:rotate(-1deg) scale(1.03,.95)}
+  100%{opacity:1;transform:rotate(0) scale(1.02,.96)}}
+/* peel: the wet rubber sticks for a beat, then lets go and lifts away */
+@keyframes fxHkPeel{
+  0%{opacity:1;transform:scale(1.02,.96)}
+  16%{transform:translateY(-2px) scale(.96,1.08)}
+  30%{transform:translateY(-30px) rotate(5deg) scale(1.05)}
+  60%{opacity:1}
+  100%{opacity:0;transform:translateY(-130px) rotate(13deg) scale(1.14)}}
+/* shadow tightens and darkens as the stamp falls, spreads and fades as it lifts */
+html body .hanko-shadow{transition:none}
+html body .hanko-shadow.hover{animation:fxHsHover .16s ease-out forwards}
+html body .hanko-shadow.down{animation:fxHsDown .3s cubic-bezier(.7,0,.92,.5) forwards}
+html body .hanko-shadow.up{animation:fxHsUp .44s ease-out forwards}
+@keyframes fxHsHover{from{opacity:0;transform:translate(-50%,-30%) scale(1.8);filter:blur(12px)}to{opacity:.35;transform:translate(-50%,-30%) scale(1.7);filter:blur(11px)}}
+@keyframes fxHsDown{from{opacity:.35;transform:translate(-50%,-30%) scale(1.7);filter:blur(11px)}to{opacity:.95;transform:translate(-50%,-46%) scale(.9);filter:blur(1.5px)}}
+@keyframes fxHsUp{0%{opacity:.95;transform:translate(-50%,-46%) scale(.9);filter:blur(1.5px)}20%{opacity:.85}100%{opacity:0;transform:translate(-50%,-30%) scale(1.6);filter:blur(12px)}}
+/* the seal: ink lands soft and spread, then pulls crisp */
+html body .seal.wet{animation:fxSealInk .55s cubic-bezier(.2,.8,.3,1) both}
+@keyframes fxSealInk{
+  0%{opacity:0;transform:rotate(-12deg) scale(1.14);filter:url(#inkRough) blur(1.8px)}
+  22%{opacity:1;transform:rotate(-12deg) scale(.95);filter:url(#inkRough) blur(.9px)}
+  55%{transform:rotate(-12deg) scale(1.025);filter:url(#inkRough) blur(.3px)}
+  100%{opacity:.9;transform:rotate(-12deg) scale(1)}}
+/* paper dent under the stamp, and the impact lines and ring (made in fx-polish.js) */
+.fx-dent{animation:fxDent .34s cubic-bezier(.2,.8,.3,1)}
+@keyframes fxDent{0%{scale:1}25%{scale:.93}60%{scale:1.025}100%{scale:1}}
+.fx-hk-hit{position:fixed;z-index:131;width:0;height:0;pointer-events:none}
+.fx-hk-hit i{position:absolute;left:0;top:0;width:3px;height:calc(var(--sz) * .26);margin-left:-1.5px;border-radius:2px;background:#d7263d;transform-origin:50% 0;
+  transform:rotate(var(--a)) translateY(calc(var(--sz) * .46)) scaleY(.2);opacity:0;animation:fxHkLine .32s cubic-bezier(.1,.8,.3,1) forwards}
+.fx-hk-hit b{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);margin:calc(var(--sz) / -2);border-radius:50%;border:2px solid rgba(215,38,61,.7);opacity:0;animation:fxHkRing .42s cubic-bezier(.1,.7,.3,1) forwards}
+.fx-hk-hit u{position:absolute;left:0;top:0;width:var(--d);height:var(--d);margin:calc(var(--d) / -2);border-radius:50% 50% 45% 55%;background:#c8233a;opacity:0}
+@keyframes fxHkLine{0%{opacity:1;transform:rotate(var(--a)) translateY(calc(var(--sz) * .42)) scaleY(.2)}50%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--sz) * .78)) scaleY(1)}}
+@keyframes fxHkRing{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.55)}}
+
+/* ======================================================================= polaroid
+   JS (story.js levelRewards): the shutter sound plays at .5s for photo 1 and .88s for photo 2.
+   Each photo now flies in from the camera flash right on its shutter, lands with a paper flick at +.72s,
+   then develops from milky to sharp. Before: a 2.2s wind tumble that landed long after the shutter. */
+html body #photoDrop .polaroid.drop{opacity:0;transform-origin:50% 60%;animation:fxPdThrow .72s cubic-bezier(.18,.75,.25,1) .5s forwards;--wx:1}
+html body #photoDrop .polaroid.drop.d1{animation-delay:.88s;--wx:-1}
+html body #photoDrop .polaroid.drop.d2{animation-delay:1.26s;--wx:.6}
+@keyframes fxPdThrow{
+  0%{opacity:0;transform:translate(calc(var(--wx) * 14vw),-34vh) rotate(calc(var(--wx) * -30deg)) rotateX(48deg) scale(1.4)}
+  12%{opacity:1}
+  58%{transform:translate(calc(var(--wx) * -1.5vw),1.5vh) rotate(calc(var(--r,-2deg) + var(--wx) * 5deg)) rotateX(-8deg) scale(.96)}
+  74%{transform:translate(calc(var(--wx) * .6vw),0) rotate(calc(var(--r,-2deg) - var(--wx) * 2deg)) scale(1.025,.975)}
+  88%{transform:rotate(calc(var(--r,-2deg) + var(--wx) * .8deg)) scale(.995,1.005)}
+  100%{opacity:1;transform:rotate(var(--r,-2deg))}}
+/* shadow: wide and faint while it is high in the air, tight and dark the moment it lands */
+html body #photoDrop .polaroid.drop::before{animation:fxPdShadow .72s cubic-bezier(.18,.75,.25,1) .5s both}
+html body #photoDrop .polaroid.drop.d1::before{animation-delay:.88s}
+html body #photoDrop .polaroid.drop.d2::before{animation-delay:1.26s}
+@keyframes fxPdShadow{0%{opacity:0;transform:translate(0,46px) scale(1.35)}58%{opacity:.75;transform:translate(0,6px) scale(1.02)}100%{opacity:1;transform:none}}
+/* develop: starts milky and soft, the colour comes up, it sharpens last */
+html body #photoDrop .polaroid.drop .ph img{animation:fxPdDevelop 1.5s cubic-bezier(.4,0,.3,1) 1.2s both}
+html body #photoDrop .polaroid.drop.d1 .ph img{animation-delay:1.58s}
+html body #photoDrop .polaroid.drop.d2 .ph img{animation-delay:1.96s}
+@keyframes fxPdDevelop{
+  0%{opacity:.18;filter:sepia(.5) saturate(.3) brightness(1.55) contrast(.55) blur(3px)}
+  45%{opacity:.8;filter:sepia(.25) saturate(.7) brightness(1.2) contrast(.8) blur(1.2px)}
+  100%{opacity:1;filter:none}}
+/* tape slaps on just after the landing */
+html body #photoDrop .polaroid.drop .tape{animation:pdTape .32s cubic-bezier(.3,1.6,.5,1) 1.3s both}
+html body #photoDrop .polaroid.drop.d1 .tape{animation-delay:1.68s}
+html body #photoDrop .polaroid.drop.d2 .tape{animation-delay:2.06s}
+html body #photoDrop .pd-foot{animation-delay:1.9s}
+/* camera flash (fx-polish.js), timed to each shutter */
+.fx-pd-flash{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 50% 30%,#fff 0%,rgba(255,255,255,.85) 30%,rgba(255,240,250,0) 75%);opacity:0;animation:fxPdFlash .38s ease-out forwards}
+@keyframes fxPdFlash{0%{opacity:0}12%{opacity:.9}100%{opacity:0}}
+
+/* ======================================================================= gacha card flip
+   Anticipation dip, a lift with hang time at the top, a small overshoot, then a squash on landing.
+   Rare cards hang longer. The landing ring and stage thump come from fx-polish.js. */
+html body #pack .pk-card.flip .pc-inner{transition:none;animation:fxFlip .52s cubic-bezier(.3,.7,.3,1) forwards}
+html body #pack .pk-card.flip.r-SR .pc-inner{animation-duration:.64s}
+html body #pack .pk-card.flip:is(.r-SSR,.r-UR) .pc-inner{animation:fxFlipBig .82s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes fxFlip{
+  0%{transform:none}
+  16%{transform:translateY(5px) rotateY(-14deg) scale(.96)}
+  50%{transform:translateY(-26px) rotateY(150deg) scale(1.1)}
+  64%{transform:translateY(-22px) rotateY(194deg) scale(1.1)}
+  82%{transform:translateY(3px) rotateY(177deg) scale(1.04,.95)}
+  100%{transform:rotateY(180deg)}}
+@keyframes fxFlipBig{
+  0%{transform:none}
+  14%{transform:translateY(7px) rotateY(-18deg) scale(.95)}
+  42%{transform:translateY(-38px) rotateY(160deg) scale(1.16)}
+  50%{transform:translateY(-42px) rotateY(192deg) scale(1.17)}
+  60%{transform:translateY(-41px) rotateY(190deg) scale(1.17)}
+  80%{transform:translateY(4px) rotateY(176deg) scale(1.06,.93)}
+  90%{transform:translateY(-2px) rotateY(181deg) scale(.99,1.01)}
+  100%{transform:rotateY(180deg)}}
+/* landing: a ring in the rarity colour skims out from under the card */
+#pack .fx-land{position:absolute;left:50%;top:92%;width:150%;aspect-ratio:3/1;translate:-50% -50%;border-radius:50%;pointer-events:none;z-index:-1;
+  border:2px solid color-mix(in srgb,var(--rc) 80%,#fff);box-shadow:0 0 18px color-mix(in srgb,var(--rc) 60%,transparent);opacity:0;animation:fxLand .5s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes fxLand{0%{opacity:.95;transform:scale(.35)}100%{opacity:0;transform:scale(1.15)}}
+#pack .pk-cards.fx-thump{animation:fxThump .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes fxThump{0%{translate:0 0}30%{translate:0 4px}65%{translate:0 -1px}100%{translate:0 0}}
+/* holo sheen that keeps passing over SR and better cards after the reveal */
+#pack .fx-holo{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;mix-blend-mode:screen;opacity:.85;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.45) 46%,color-mix(in srgb,var(--rc) 35%,rgba(190,240,255,.4)) 51%,transparent 59%) no-repeat;background-size:280% 100%;background-position:140% 0;
+  animation:fxHolo 4.6s ease-in-out 1.6s infinite}
+@keyframes fxHolo{0%,62%{background-position:140% 0}100%{background-position:-60% 0}}
+
+/* ======================================================================= cut-in
+   The pull sound plays at .38s. RARITY now drops from big and blurred and hits on that sound,
+   with a white flash and a shake (fx-polish.js). */
+html body #pack .pk-cut.go .ci-rar{animation:fxRarSlam .3s cubic-bezier(.55,0,.75,.45) .16s both}
+html body #pack .pk-cut.go[data-rar=UR] .ci-rar{animation:fxRarSlam .3s cubic-bezier(.55,0,.75,.45) .16s both,gxPrism 3s linear 1s infinite}
+@keyframes fxRarSlam{
+  0%{opacity:0;transform:scale(2.6) translateX(-14px);filter:blur(7px)}
+  70%{opacity:1;transform:scale(.9);filter:blur(0)}
+  86%{transform:scale(1.06)}
+  100%{opacity:1;transform:none}}
+#pack .fx-ci-hit{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at 30% 70%,#fff 0%,color-mix(in srgb,var(--rc) 40%,rgba(255,255,255,.7)) 35%,transparent 75%);opacity:0;animation:fxCiHit .26s ease-out forwards}
+@keyframes fxCiHit{0%{opacity:0}18%{opacity:.85}100%{opacity:0}}
+#pack .pk-cut.fx-shake{animation:fxShake .3s linear}
+#pack .pk-cut.fx-shake.big{animation:fxShakeBig .38s linear}
+@keyframes fxShake{0%,100%{translate:0 0}20%{translate:-4px 2px}40%{translate:3px -2px}60%{translate:-2px 1px}80%{translate:1px 0}}
+@keyframes fxShakeBig{0%,100%{translate:0 0}15%{translate:-8px 4px}30%{translate:7px -4px}45%{translate:-5px 3px}60%{translate:4px -2px}80%{translate:-2px 1px}}
+
+/* ======================================================================= reduced motion: simple and calm */
+@media (prefers-reduced-motion:reduce){
+  html body .hanko-tool.hover,html body .hanko-tool.down,html body .hanko-tool.press,html body .hanko-tool.rock,html body .hanko-tool.up,
+  html body .hanko-shadow.hover,html body .hanko-shadow.down,html body .hanko-shadow.up{animation:none}
+  html body .seal.wet{animation:none}
+  .fx-dent,.fx-hk-hit,.fx-pd-flash,#pack .fx-land,#pack .fx-ci-hit,#pack .fx-holo{animation:none;display:none}
+  html body #photoDrop .polaroid.drop{animation:pdDrop .4s forwards}
+  html body #photoDrop .polaroid.drop .ph img,html body #photoDrop .polaroid.drop .tape,html body #photoDrop .polaroid.drop::before{animation:none}
+  html body #pack .pk-card.flip .pc-inner,html body #pack .pk-card.flip:is(.r-SSR,.r-UR) .pc-inner{animation:none;transform:rotateY(180deg)}
+  html body #pack .pk-cut.go .ci-rar,html body #pack .pk-cut.go[data-rar=UR] .ci-rar{animation:none;opacity:1;transform:none}
+  #pack .pk-cards.fx-thump,#pack .pk-cut.fx-shake{animation:none}}
+
+/* ======================================================================= cut-in art glow
+   The old glow was 25% white, so it lit up every small gap in the hair and between arms as a pale patch.
+   Same size and colour, without the white. The 2px outline stroke is unchanged where it is used. */
+html body #pack .ci-img{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--rc) 70%,transparent))}

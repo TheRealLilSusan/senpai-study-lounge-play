@@ -1,0 +1,39 @@
+/* dating.js: bond bar gain/tier-up, date cards in the bond panel, memory album */
+#bondCard.dt-gain .bc-bar{box-shadow:0 0 0 2px #fff,0 0 12px 2px var(--tc,#ff4f9a);transition:box-shadow .2s}
+#bondCard.dt-gain .bc-heart svg{animation:dtPop .5s ease}
+#bondCard.dt-tier{animation:dtCard 1.4s ease}
+#bondCard.dt-tier .bc-heart{animation:dtHeart 1.2s cubic-bezier(.2,1.6,.4,1)}
+#bondCard.dt-tier .bc-bar i{animation:dtSweep 1.1s ease}
+#bondCard.dt-tier .bc-name{animation:dtName 1.2s ease}
+@keyframes dtPop{0%{scale:1}40%{scale:1.25}100%{scale:1}}
+@keyframes dtCard{0%,100%{filter:none}20%{filter:drop-shadow(0 0 14px var(--tc,#ff4f9a)) brightness(1.08)}60%{filter:drop-shadow(0 0 8px var(--tc,#ff4f9a))}}
+@keyframes dtHeart{0%{scale:1;rotate:0deg}30%{scale:1.6;rotate:-12deg}55%{scale:.9;rotate:6deg}100%{scale:1;rotate:0deg}}
+@keyframes dtSweep{0%{width:0}}
+@keyframes dtName{0%{letter-spacing:.3em;opacity:0}60%{letter-spacing:.02em;opacity:1}100%{letter-spacing:normal}}
+.dt-ring{position:fixed;z-index:60;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:4px solid var(--tc,#ff4f9a);pointer-events:none;animation:dtRing 1.1s ease-out forwards}
+@keyframes dtRing{0%{scale:.4;opacity:1}100%{scale:9;opacity:0;border-width:1px}}
+
+#dtDates{margin:12px 0 4px}
+.dt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.dt-head h3{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+.dt-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dt-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:96px;padding:10px;border-radius:18px;border:3px solid #fff;color:#fff;text-align:left;cursor:pointer;overflow:hidden;
+  background:linear-gradient(180deg,transparent 30%,rgba(40,10,40,.75)),var(--bg) center/cover;box-shadow:0 4px 0 var(--line);transition:translate .15s,box-shadow .15s}
+.dt-card:not(.locked):hover{translate:0 -2px;box-shadow:0 6px 0 var(--line),0 0 0 3px var(--tc,#ff4f9a)}
+.dt-card .dt-title{font-weight:800;font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.dt-card .dt-meta{font-size:12px;opacity:.92}
+.dt-card.locked{cursor:default;filter:grayscale(1) brightness(.55)}
+.dt-card.locked::before{content:'🔒';position:absolute;top:8px;right:10px;font-size:16px}
+.dt-card.done:not(.mem)::after{content:'♡';position:absolute;top:6px;right:10px;font-size:18px;color:#ffd1e6}
+.dt-card.mem{cursor:default}
+.dt-card.mem.locked::before{content:'?';font-weight:800;font-size:22px;top:6px}
+
+#albumGrid .dt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:6px}
+#albumGrid .grid-h{margin:14px 0 8px}
+#albumGrid .dt-row.album{margin-bottom:4px}
+.dt-total{margin:4px 0 0;font-weight:700;color:var(--mute)}
+.item.dt-sil .art img{filter:brightness(0) opacity(.3)}
+.item.dt-sil .dt-q{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:900;color:rgba(255,255,255,.85);text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.item.dt-sil b{color:var(--mute)}
+@media (max-width:640px){.dt-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#bondCard.dt-tier,#bondCard.dt-tier *,#bondCard.dt-gain *{animation:none!important}}
