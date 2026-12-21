@@ -35,8 +35,9 @@
   // (after a fetch or a wait) aren't blocked as autoplay, in Chrome and Safari alike. MP3 decodes everywhere.
   const AC = window.AudioContext || window.webkitAudioContext;
   let ctx = null, src = null;
-  const unlock = () => { try { if (!ctx && AC) ctx = new AC(); if (ctx && ctx.state !== 'running') ctx.resume(); } catch (e) {} };
-  ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, unlock, true));
+  // Safari only lets audio start inside click/key/touch events, and only once a sound has played there: a silent blip unlocks it.
+  const unlock = () => { try { if (!ctx && AC) ctx = new AC(); if (ctx && ctx.state !== 'running') { ctx.resume(); const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); } } catch (e) {} };
+  ['pointerdown', 'mousedown', 'click', 'keydown', 'touchstart', 'touchend'].forEach(ev => addEventListener(ev, unlock, true));
   const bytes = (b64) => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
   const decoded = new Map();
   function decode(b64) {
