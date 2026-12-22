@@ -119,7 +119,7 @@ renderTutor();
 
 // ---------------------------------------------------------------- settings
 function openSettings() {
-  $('setVoice').checked = S.voiceOn; $('setSpeed').value = S.speed; $('setSpeedVal').textContent = Number(S.speed).toFixed(2) + 'x';
+  $('setVoice').checked = S.voiceOn;
   $('setAuto').checked = S.auto; $('setSticker').checked = document.body.classList.contains('sticker'); $('setIdle').checked = !document.body.classList.contains('idle-off'); $('setText').value = S.textSpeed; $('setTextVal').textContent = S.textSpeed < 16 ? 'Slow' : S.textSpeed < 30 ? 'Normal' : 'Fast';
   $('setReset').textContent = 'Start a new game'; resetArmed = false;
   $('setMusic').value = AUDIO.prefs.music; $('setSfx').value = AUDIO.prefs.sfx;
@@ -128,7 +128,6 @@ function openSettings() {
 function setVoice(on) { S.voiceOn = on; store('voiceOn', on); if (!on) stopSpeech(); renderVoiceUi(); }
 $('voicePill').onclick = () => { setVoice(!S.voiceOn); if (!S.voiceOn) { toast('Voice off'); setTimeout(() => aside('voiceOff', { voice: false }), 200); } else toast('Voice on'); };
 $('setVoice').onchange = (e) => setVoice(e.target.checked);
-$('setSpeed').oninput = (e) => { S.speed = +e.target.value; $('setSpeedVal').textContent = S.speed.toFixed(2) + 'x'; store('voicePrefs_airy85', { aoi: { voice: 'airy', speed: S.speed } }); };
 $('setTest').onclick = () => { const was = S.voiceOn; S.voiceOn = true; speak(L('tap')); S.voiceOn = was; };
 $('setAuto').onchange = (e) => { setAuto(e.target.checked); };
 function setSticker(on) { store('stickerOutline', on); document.body.classList.toggle('sticker', on); }

@@ -36,7 +36,7 @@ const S = (() => {
     rinBeachSeen: load('rinBeachSeen', false),
     mioBeachSeen: load('mioBeachSeen', false),
     voiceOn: load('voiceOn', true),
-    speed: (prefs.aoi && prefs.aoi.speed) || 0.85,
+    speed: 1, // voices always at their base speed (Dec 22); old saved speeds are ignored
     auto: load('autoAdvance', false),
     textSpeed: load('textSpeed', 22),
     timeMode: load('timeMode', 'auto'),
