@@ -521,6 +521,7 @@ const bring = (el) => { el.style.zIndex = ++zTop; };
 let nodAt = -1e9, nodAmp = 0;
 function nod(amp = 5) { nodAt = performance.now(); nodAmp = amp; }
 const decoded = (el) => (el.decode ? el.decode().catch(() => {}) : Promise.resolve());
+const outfitKey = () => spriteOverride ? 'x:' + spriteOverride : isMio() ? 'mio:' + S.mioOutfit : isAoi() ? 'aoi:' + S.outfit : 'rin:' + S.rinOutfit;
 async function renderSprite() {
   const src = spriteSrc(), tok = ++spriteTok, front = $(spriteFront);
   document.body.dataset.outfit = spriteOverride || !isAoi() ? '' : S.outfit;
@@ -531,7 +532,7 @@ async function renderSprite() {
   const otherFace = () => faceFront === 'faceImg' ? 'faceImg2' : 'faceImg';
   const hide = (el) => { if (el) el.style.opacity = 0; };
   if (!front.getAttribute('src')) {
-    front.src = src; front.dataset.key = key; await decoded(front); if (tok !== spriteTok) return;
+    front.src = src; front.dataset.key = key; front.dataset.ok = outfitKey(); await decoded(front); if (tok !== spriteTok) return;
     bring(front); front.style.opacity = 1;
     if (face) { const f = $('faceImg'); placeFace(f, face); await decoded(f); bring(f); f.style.opacity = 1; faceFront = 'faceImg'; }
     return;
@@ -545,7 +546,7 @@ async function renderSprite() {
       requestAnimationFrame(() => {
         void nf.offsetWidth; // commit opacity 0 first so the 180 ms fade actually runs
         nf.classList.add('fade'); bring(nf); nf.style.opacity = 1; faceFront = id; // no nod on face-only changes: the body shouldn't move when only the face does
-        if (cur && cur !== nf) setTimeout(() => { if (faceFront === cur.id) return; cur.classList.remove('fade'); hide(cur); }, 180);
+        if (cur && cur !== nf) setTimeout(() => { if (faceFront === cur.id) return; cur.classList.remove('fade'); hide(cur); }, 200);
       });
     } else if (cur) { requestAnimationFrame(() => { cur.classList.add('fade'); hide(cur); faceFront = null; }); }
     front.dataset.key = key; return;
@@ -557,11 +558,19 @@ async function renderSprite() {
   if (face) { nfId = otherFace(); nf = $(nfId); nf.classList.remove('fade'); hide(nf); placeFace(nf, face); }
   await Promise.all([decoded(back), nf && decoded(nf)]);
   if (tok !== spriteTok) return;
+  // Dec 23: an expression change on the same outfit (per-expression sprites) blends over 0.2s instead of cutting;
+  // the new layer fades in on top and the old one is dropped only once covered, so nothing shows through
+  const xf = isAoi() && front.dataset.ok === outfitKey() && !nf && !oldFace && !reduceMotion.matches;
+  back.dataset.ok = outfitKey();
   requestAnimationFrame(() => {
+    if (xf) { back.classList.add('xf'); void back.offsetWidth; }
     bring(back); back.style.opacity = 1;
     if (nf) { bring(nf); nf.style.opacity = 1; }
-    hide(front); if (oldFace && oldFace !== nf) { oldFace.classList.remove('fade'); hide(oldFace); }
-    spriteFront = backId; faceFront = nfId; nod(5);
+    spriteFront = backId; faceFront = nfId;
+    const drop = () => { front.classList.remove('xf'); if (spriteFront !== front.id) hide(front); }; // skip if a later change brought it back to the front
+    if (xf) setTimeout(() => { drop(); back.classList.remove('xf'); }, 220); else drop();
+    if (oldFace && oldFace !== nf) { oldFace.classList.remove('fade'); hide(oldFace); }
+    if (!xf) nod(5);
   });
 }
 function setExpr(e) { if (!EXPRESSIONS[e]) return; currentExpr = e; renderSprite(); }

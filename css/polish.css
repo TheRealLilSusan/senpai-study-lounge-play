@@ -2,7 +2,7 @@
    Loaded last so it only adds to game.css / lessons.css. Every effect animates transform/opacity only. */
 
 /* ---------- faces ---------- */
-.face.fade{transition:opacity .18s ease-out,filter .8s ease}
+.face.fade{transition:opacity .2s ease-out,filter .8s ease}#charImg.xf,#charImg2.xf{transition:opacity .2s ease-out,filter .8s ease}
 /* the polka-dot headband (swimsuit a3) sits where the face patch feathers out: keep the patch below it */
 body[data-outfit="swim-a3"] .face{-webkit-mask-image:linear-gradient(170deg,transparent 18%,#000 36%);mask-image:linear-gradient(170deg,transparent 18%,#000 36%)}
 
@@ -254,3 +254,4 @@ html .gacha-banner .gb-bar .gb-btns .btn-primary{min-height:44px;display:inline-
   #shopModal .gacha-banner[style*="banners/beach.webp"] .gb-timer{bottom:78px}
   #shopModal .gacha-banner[style*="banners/beach.webp"] .gb-pola{left:auto;right:8px;bottom:auto;top:8px}
 }
+body.t-sunset #eyeLayer{filter:brightness(1.02) saturate(1.06) sepia(.08)}body.t-night #eyeLayer{filter:brightness(.86) saturate(.92)}body.storming #eyeLayer{filter:brightness(.78) saturate(.85) hue-rotate(-6deg)}
