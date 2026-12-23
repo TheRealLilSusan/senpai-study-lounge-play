@@ -10,6 +10,9 @@
   const NF = 96, FPS = 24, CELL = 16, MAXW = 1280, ORDER = ['armL', 'armR', 'body'];
   // shared head: every doll outfit uses swim-a1's face rows (GEM sheets are checked before FACES_OFF, so Valentine and majors get faces too)
   for (const T of [typeof GEM_FACES !== 'undefined' && GEM_FACES, typeof GEM2_FACES !== 'undefined' && GEM2_FACES]) if (T && T['aoi-swim-a1']) for (const id in RECTS) T['aoi-' + id] = T['aoi-swim-a1'];
+  // Grok swims (Dec 23): new glossy face sheets cut to the locked Grok head, one row shared by all 11
+  for (const id in RECTS) if (/^swim-/.test(id)) { if (typeof GEM_FACES !== 'undefined') GEM_FACES['aoi-' + id] = { f: 'faces/gem-aoi-g.webp', x: 464, y: 110, r: 0, n: 1 }; if (typeof GEM2_FACES !== 'undefined') GEM2_FACES['aoi-' + id] = { f: 'faces/gem2-aoi-g.webp', x: 464, y: 110, r: 0, n: 1 }; }
+  if (typeof GEM2_LIFE !== 'undefined') GEM2_LIFE.add('faces/gem2-aoi-g.webp');
   try { if (typeof renderSprite === 'function' && isAoi() && RECTS[S.outfit] && S.outfit !== 'swim-a1') renderSprite(); } catch (e) {} // refresh if a face was drawn before this file loaded
 
   const smooth = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
@@ -35,7 +38,7 @@
 
   let ol = null, fbo = null, ftex = null, fw = 0, fh = 0, qb = null, failed = false, slow = 0, lastT = 0, cv = null, gl = null, prog = null, tex = null, texKey = '', meshes = null, imgs = {}, lastF = -1, active = false, loc = null, faceCache = new Map();
   const css = document.createElement('style');
-  css.textContent = 'body[data-doll] #charImg,body[data-doll] #charImg2{visibility:hidden}body[data-doll] .face{-webkit-mask-image:none!important;mask-image:none!important}body[data-doll^="swim-"] .face{display:none}#dollCv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:filter .8s ease}body[data-doll] #dollCv{opacity:1}body.t-sunset #dollCv{filter:brightness(1.02) saturate(1.06) sepia(.08)}body.t-night #dollCv{filter:brightness(.86) saturate(.92)}body.storming #dollCv{filter:brightness(.78) saturate(.85) hue-rotate(-6deg)}';
+  css.textContent = 'body[data-doll] #charImg,body[data-doll] #charImg2{visibility:hidden}body[data-doll] .face{-webkit-mask-image:none!important;mask-image:none!important}#dollCv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:filter .8s ease}body[data-doll] #dollCv{opacity:1}body.t-sunset #dollCv{filter:brightness(1.02) saturate(1.06) sepia(.08)}body.t-night #dollCv{filter:brightness(.86) saturate(.92)}body.storming #dollCv{filter:brightness(.78) saturate(.85) hue-rotate(-6deg)}';
   document.head.appendChild(css);
 
   function initGL() {
