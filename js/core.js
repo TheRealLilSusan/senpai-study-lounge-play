@@ -604,7 +604,8 @@ function idleLoop(t) {
   const s = t / 1000, w = $('charWrap');
   if (reduceMotion.matches || document.body.classList.contains('idle-off')) { w.style.transform = ''; return requestAnimationFrame(idleLoop); }
   // breathing is ~1.2% scale over a ~4 s loop, sway under 0.5 degrees; origin is the bottom of the wrap (css/game.css)
-  const breathe = 1 + Math.sin(s * 1.6) * 0.012, sway = Math.sin(s * 0.7) * 0.35;
+  const dl = !!document.body.dataset.doll; // paper-doll (js/doll.js) breathes and sways on its own
+  const breathe = dl ? 1 : 1 + Math.sin(s * 1.6) * 0.012, sway = dl ? 0 : Math.sin(s * 0.7) * 0.35;
   const bob = speaking ? Math.abs(Math.sin(s * 8)) * -2.5 : 0;
   const nk = (t - nodAt) / 200, nodY = nk >= 0 && nk < 1 ? -nodAmp * Math.sin(Math.PI * nk) : 0;
   w.style.transform = `translateY(${bob + nodY}px) rotate(${sway}deg) scaleY(${breathe})`;
