@@ -291,7 +291,7 @@ const MIO_NIGHTWEAR = [
 ].map(x => ({ ...x, sprite: `mio/night/${x.id}.webp`, faces: `mio/faces/${x.id}.webp`, ...(x.rar === 'SSR' || x.rar === 'UR' ? { gacha: `mio/gacha/${x.id}.webp` } : {}) }));
 // Beach SR/SSR/UR expressions: one sheet per girl, 8 columns (FACE_ORDER) x 5 rows (outfits), cells 380x320 laid over the sprite at [x,y] (originals/beach_cut.py). smug = the sprite itself.
 const BEACH_FACES = (() => { const m = {}, add = (f, rows) => rows.forEach(([id, x, y], r) => { m[id] = { f, x, y, r, n: rows.length }; });
-  add('faces/beach-aoi.webp', [['aoi-swim-b1', 447, 124], ['aoi-swim-b3', 452, 123], ['aoi-swim-b4', 452, 124], ['aoi-swim-b5', 436, 138], ['aoi-swim-ur1', 442, 167]]);
+  add('faces/beach-aoi.webp', [['aoi-swim-b1', 447, 124], ['aoi-swim-b3', 452, 123], ['aoi-swim-b4', 452, 124], ['aoi-swim-b5', 436, 122], ['aoi-swim-ur1', 452, 119]]);
   add('rin/faces/beach-rin.webp', [['rin-swim-b1', 449, 99], ['rin-swim-b2', 456, 104], ['rin-swim-b4', 443, 121], ['rin-swim-b5', 453, 114], ['rin-swim-ur1', 470, 97]]);
   add('mio/faces/beach-mio.webp', [['mio-swim-b1', 457, 112], ['mio-swim-b2', 449, 103], ['mio-swim-b3', 464, 116], ['mio-swim-b4', 458, 125], ['mio-swim-ur1', 455, 120]]);
   return m; })();
@@ -299,8 +299,8 @@ const BEACH_FACES = (() => { const m = {}, add = (f, rows) => rows.forEach(([id,
 // Sheet = GEM_COLS columns x rows (outfits), cells 380x320 laid at the outfit's face box. impressed/laughing use explaining; smug/wink are the sprite's own face.
 const GEM_COLS = ['explaining', 'pout', 'thinking', 'blush'];
 const GEM_FACES = (() => { const m = {}, add = (f, rows) => rows.forEach(([id, x, y], r) => { m[id] = { f, x, y, r, n: rows.length }; });
-  add('faces/gem-aoi-a.webp', [['aoi-swim-a1', 451, 79], ['aoi-swim-a2', 450, 68], ['aoi-swim-a3', 446, 134], ['aoi-swim-a4', 429, 87], ['aoi-swim-a5', 462, 62]]);
-  add('faces/gem-aoi-b.webp', [['aoi-swim-b1', 450, 67], ['aoi-swim-b2', 430, 150], ['aoi-swim-b3', 447, 67], ['aoi-swim-b4', 438, 67], ['aoi-swim-b5', 435, 130], ['aoi-swim-ur1', 435, 131]]);
+  add('faces/gem-aoi-a.webp', [['aoi-swim-a1', 451, 79], ['aoi-swim-a2', 450, 68], ['aoi-swim-a3', 446, 106], ['aoi-swim-a4', 460, 81], ['aoi-swim-a5', 464, 38]]);
+  add('faces/gem-aoi-b.webp', [['aoi-swim-b1', 450, 67], ['aoi-swim-b2', 435, 144], ['aoi-swim-b3', 447, 67], ['aoi-swim-b4', 438, 67], ['aoi-swim-b5', 435, 114], ['aoi-swim-ur1', 445, 83]]);
   add('faces/gem-rin.webp', [['rin-swim-a1', 448, 158], ['rin-swim-a2', 488, 153], ['rin-swim-a3', 442, 172], ['rin-swim-a4', 458, 160], ['rin-swim-b1', 454, 148], ['rin-swim-b2', 454, 151], ['rin-swim-b3', 455, 165], ['rin-swim-b4', 455, 170], ['rin-swim-b5', 453, 162], ['rin-swim-ur1', 500, 110], ['rin-base', 449, 152]]);
   add('faces/gem-mio.webp', [['mio-swim-a1', 450, 143], ['mio-swim-a2', 447, 120], ['mio-swim-a3', 447, 149], ['mio-swim-a4', 449, 120], ['mio-swim-b1', 452, 132], ['mio-swim-b2', 451, 119], ['mio-swim-b3', 450, 156], ['mio-swim-b4', 453, 154], ['mio-swim-ur1', 459, 146], ['mio-base', 440, 115]]);
   return m; })();
@@ -309,7 +309,7 @@ const GEM2_COLS = ['impressed', 'laughing', 'wink', 'sad'];
 const GEM2_FACES = (() => { const m = {}, add = (f, rows) => rows.forEach(([id, x, y], r) => { m[id] = { f, x, y, r, n: rows.length }; });
   add('faces/gem2-rin.webp', [['rin-swim-a1', 448, 158], ['rin-swim-a2', 488, 153], ['rin-swim-a3', 442, 172], ['rin-swim-a4', 458, 160], ['rin-swim-b1', 454, 148], ['rin-swim-b2', 454, 151], ['rin-swim-b3', 455, 165], ['rin-swim-b4', 455, 170], ['rin-swim-b5', 453, 162], ['rin-swim-ur1', 500, 110], ['rin-base', 449, 152]]);
   add('faces/gem2-mio.webp', [['mio-swim-a1', 450, 143], ['mio-swim-a2', 447, 120], ['mio-swim-a3', 447, 149], ['mio-swim-a4', 449, 120], ['mio-swim-b1', 452, 132], ['mio-swim-b2', 451, 119], ['mio-swim-b3', 450, 156], ['mio-swim-b4', 453, 154], ['mio-swim-ur1', 459, 146], ['mio-base', 440, 115]]);
-  add('faces/gem2-aoi.webp', [['aoi-swim-a1', 451, 79], ['aoi-swim-a2', 450, 68], ['aoi-swim-a3', 446, 134], ['aoi-swim-a4', 429, 87], ['aoi-swim-a5', 462, 62], ['aoi-swim-b1', 450, 67], ['aoi-swim-b2', 430, 150], ['aoi-swim-b3', 447, 67], ['aoi-swim-b4', 438, 67], ['aoi-swim-b5', 435, 130], ['aoi-swim-ur1', 435, 131]]);
+  add('faces/gem2-aoi.webp', [['aoi-swim-a1', 451, 79], ['aoi-swim-a2', 450, 68], ['aoi-swim-a3', 446, 106], ['aoi-swim-a4', 460, 81], ['aoi-swim-a5', 464, 38], ['aoi-swim-b1', 450, 67], ['aoi-swim-b2', 435, 144], ['aoi-swim-b3', 447, 67], ['aoi-swim-b4', 438, 67], ['aoi-swim-b5', 435, 114], ['aoi-swim-ur1', 445, 83]]);
   return m; })();
 const GEM2_LIFE = new Set(['faces/gem2-aoi.webp', 'faces/gem2-rin.webp', 'faces/gem2-mio.webp']); // Dec 20: these sheets have 2 more columns, her normal face with eyes closed (blink) and mouth open (talk)
 // face sheets: 8 cells of 380x320 in this order, one file per outfit (keeps the artifact under its file cap)
