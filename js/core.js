@@ -551,14 +551,13 @@ async function renderSprite() {
     } else if (cur) { requestAnimationFrame(() => { cur.classList.add('fade'); hide(cur); faceFront = null; }); }
     front.dataset.key = key; return;
   }
-  // Dec 24: pose change on the same swimsuit (same head, same face): blend the body only, the face layer stays put
+  // Dec 24: pose change on the same swimsuit (same head, same face): the face layer stays put, only the body swaps
   if (isAoi() && front.dataset.ok === outfitKey() && (front.dataset.key || '').split('|')[1] === (face ? face.src : '') && !reduceMotion.matches) {
     const backId = spriteFront === 'charImg' ? 'charImg2' : 'charImg', back = $(backId), curFace = faceFront && $(faceFront);
     hide(back); back.src = src; back.dataset.key = key; back.dataset.ok = outfitKey(); await decoded(back); if (tok !== spriteTok) return;
-    requestAnimationFrame(() => {
-      back.classList.add('xf'); void back.offsetWidth; bring(back); back.style.opacity = 1; if (curFace) bring(curFace); spriteFront = backId;
-      setTimeout(() => { back.classList.remove('xf'); if (spriteFront !== front.id) hide(front); }, 260);
-    });
+    // Dec 25: no blend (two poses blended show ghost arms). Start a small nod and cut in one frame at its peak (100 ms of 200).
+    nod(3);
+    setTimeout(() => { if (tok !== spriteTok) return; requestAnimationFrame(() => { front.classList.remove('xf'); back.classList.remove('xf'); /* a recent expression blend must not turn this cut into a fade */ bring(back); back.style.opacity = 1; if (curFace) bring(curFace); spriteFront = backId; if (spriteFront !== front.id) hide(front); }); }, 100);
     return;
   }
   // new body (and maybe a new face): decode everything first, then cut in a single frame
@@ -584,7 +583,7 @@ async function renderSprite() {
   });
 }
 // Dec 24: swimsuits with extra poses (sprites/<id>-p2.webp, -p3.webp; same head so faces and eyes line up). She changes pose every 20-35 s.
-const AOI_POSES = Object.fromEntries('a1 a2 a3 a4 a5 b1 b2 b3 b4 b5 ur1'.split(' ').map(k => ['swim-' + k, 3]));
+const AOI_POSES = Object.fromEntries('a1 a2 a3 a4 a5 b1 b2 b3 b4 b5 ur1'.split(' ').map(k => ['swim-' + k, 3])) /* Dec 26: poses 2-3 are arm-only edits on the shared gold-UR body (same head, same face box) */;
 let poseIdx = 0;
 (function poseLoop() { setTimeout(() => { if (isAoi() && !spriteOverride && AOI_POSES[S.outfit] && !document.hidden) { poseIdx = (poseIdx % AOI_POSES[S.outfit]) + 1 + Math.floor(Math.random() * (AOI_POSES[S.outfit] - 1)); renderSprite(); } poseLoop(); }, 20000 + Math.random() * 15000); })();
 function setExpr(e) { if (!EXPRESSIONS[e]) return; currentExpr = e; renderSprite(); }

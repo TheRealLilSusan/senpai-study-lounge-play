@@ -21,7 +21,7 @@
     if (!on) { if (el) el.style.opacity = 0; key = ''; return; }
     if (!el) { const f = $('faceImg'); if (!f) return; make(f.parentNode); }
     if (key !== src) { // new sprite: place the strip, wait for any blend to finish before showing
-      key = src; since = t; const url = `url("eyes/${src.split('/').pop()}")`;
+      key = src; since = t; const url = `url("eyes/${src.split('/').pop().replace(/-p\d\.webp$/, '.webp')}")`; // poses share the base strip (same head)
       el.style.left = d[0] / 12.8 + '%'; el.style.top = d[1] / 16.4 + '%'; el.style.width = d[2] / 12.8 + '%'; el.style.height = d[3] / 16.4 + '%';
       el.querySelectorAll('div').forEach((c) => { if (c !== el._m) c.style.backgroundImage = url; });
       el._m.style.webkitMaskImage = el._m.style.maskImage = url; x = y = tx = ty = 0;
