@@ -968,10 +968,6 @@ body.sticker #charImg,body.sticker #charImg2{filter:url(#stickerLine)}
 body.sticker.t-sunset #charImg,body.sticker.t-sunset #charImg2{filter:url(#stickerLine) brightness(1.02) saturate(1.06) sepia(.08)}
 body.sticker.t-night #charImg,body.sticker.t-night #charImg2{filter:url(#stickerLine) brightness(.86) saturate(.92)}
 body.sticker.storming #charImg,body.sticker.storming #charImg2{filter:url(#stickerLine) brightness(.78) saturate(.85) hue-rotate(-6deg)}
-body.sticker[data-outfit^="swim-"] #charImg,body.sticker[data-outfit^="swim-"] #charImg2{filter:url(#stickerLineOpen)}
-body.sticker.t-sunset[data-outfit^="swim-"] #charImg,body.sticker.t-sunset[data-outfit^="swim-"] #charImg2{filter:url(#stickerLineOpen) brightness(1.02) saturate(1.06) sepia(.08)}
-body.sticker.t-night[data-outfit^="swim-"] #charImg,body.sticker.t-night[data-outfit^="swim-"] #charImg2{filter:url(#stickerLineOpen) brightness(.86) saturate(.92)}
-body.sticker.storming[data-outfit^="swim-"] #charImg,body.sticker.storming[data-outfit^="swim-"] #charImg2{filter:url(#stickerLineOpen) brightness(.78) saturate(.85) hue-rotate(-6deg)}
 .range select{flex:1;min-height:38px;border-radius:10px;border:2px solid #f3c6d8;background:#fff;color:#3a2a3a;font:700 14px 'M PLUS Rounded 1c',sans-serif;padding:0 8px}
 /* v13: UR rarity (above SSR) — prismatic white-gold */
 .item.rare.r-UR{border-color:#ffb3ec;box-shadow:0 4px 0 #e78ad0,0 0 22px rgba(255,122,217,.45)}
@@ -1118,3 +1114,15 @@ body.pk-open #char,body.pk-open #board{visibility:hidden}
 .st-card:hover,.st-card:focus-visible{transform:translateY(-10px) scale(1.04);box-shadow:0 18px 40px rgba(255,79,154,.45);outline:none}
 /* title cover: Aoi, Rin and Mio in the classroom; the gradient keeps the left side readable */
 #title{background:linear-gradient(90deg,rgba(255,240,247,.92) 0%,rgba(255,240,247,.75) 24%,rgba(255,240,247,0) 36%),url(../ui/title-cover.webp) center/cover no-repeat}
+/* Aoi swimsuits have a real see-through gap between her left hair lock and neck; a per-outfit mask (keyed on the image file, so it swaps with the image) keeps the sticker outline, drawn first, from filling that gap white */
+body.sticker #charImg[src*="aoi-swim-ur1"],body.sticker #charImg2[src*="aoi-swim-ur1"]{-webkit-mask:url(../sprites/aoi-swim-ur1-neckmask.png) 0 0/100% 100% no-repeat;mask:url(../sprites/aoi-swim-ur1-neckmask.png) 0 0/100% 100% no-repeat}
+body.sticker #charImg[src*="aoi-swim-a1"],body.sticker #charImg2[src*="aoi-swim-a1"]{-webkit-mask:url(../sprites/aoi-swim-a1-neckmask.png) 0 0/100% 100% no-repeat;mask:url(../sprites/aoi-swim-a1-neckmask.png) 0 0/100% 100% no-repeat}
+body.sticker #charImg[src*="aoi-swim-a2"],body.sticker #charImg2[src*="aoi-swim-a2"]{-webkit-mask:url(../sprites/aoi-swim-a2-neckmask.png) 0 0/100% 100% no-repeat;mask:url(../sprites/aoi-swim-a2-neckmask.png) 0 0/100% 100% no-repeat}
+body.sticker #charImg[src*="aoi-swim-a3"],body.sticker #charImg2[src*="aoi-swim-a3"]{-webkit-mask:url(../sprites/aoi-swim-a3-neckmask.png) 0 0/100% 100% no-repeat;mask:url(../sprites/aoi-swim-a3-neckmask.png) 0 0/100% 100% no-repeat}
+body.sticker #charImg[src*="aoi-swim-a4"],body.sticker #charImg2[src*="aoi-swim-a4"]{-webkit-mask:url(../sprites/aoi-swim-a4-neckmask.png) 0 0/100% 100% no-repeat;mask:url(../sprites/aoi-swim-a4-neckmask.png) 0 0/100% 100% no-repeat}
+body.sticker #charImg[src*="aoi-swim-a5"],body.sticker #charImg2[src*="aoi-swim-a5"]{-webkit-mask:url(../sprites/aoi-swim-a5-neckmask.png) 0 0/100% 100% no-repeat;mask:url(../sprites/aoi-swim-a5-neckmask.png) 0 0/100% 100% no-repeat}
+body.sticker #charImg[src*="aoi-swim-b1"],body.sticker #charImg2[src*="aoi-swim-b1"]{-webkit-mask:url(../sprites/aoi-swim-b1-neckmask.png) 0 0/100% 100% no-repeat;mask:url(../sprites/aoi-swim-b1-neckmask.png) 0 0/100% 100% no-repeat}
+body.sticker #charImg[src*="aoi-swim-b2"],body.sticker #charImg2[src*="aoi-swim-b2"]{-webkit-mask:url(../sprites/aoi-swim-b2-neckmask.png) 0 0/100% 100% no-repeat;mask:url(../sprites/aoi-swim-b2-neckmask.png) 0 0/100% 100% no-repeat}
+body.sticker #charImg[src*="aoi-swim-b3"],body.sticker #charImg2[src*="aoi-swim-b3"]{-webkit-mask:url(../sprites/aoi-swim-b3-neckmask.png) 0 0/100% 100% no-repeat;mask:url(../sprites/aoi-swim-b3-neckmask.png) 0 0/100% 100% no-repeat}
+body.sticker #charImg[src*="aoi-swim-b4"],body.sticker #charImg2[src*="aoi-swim-b4"]{-webkit-mask:url(../sprites/aoi-swim-b4-neckmask.png) 0 0/100% 100% no-repeat;mask:url(../sprites/aoi-swim-b4-neckmask.png) 0 0/100% 100% no-repeat}
+body.sticker #charImg[src*="aoi-swim-b5"],body.sticker #charImg2[src*="aoi-swim-b5"]{-webkit-mask:url(../sprites/aoi-swim-b5-neckmask.png) 0 0/100% 100% no-repeat;mask:url(../sprites/aoi-swim-b5-neckmask.png) 0 0/100% 100% no-repeat}

@@ -53,23 +53,6 @@
     <feFlood flood-color="#3a1f33" flood-opacity="0.32" result="sc"/><feComposite in="sc" in2="so" operator="in" result="shadow"/>
     <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
-  <filter id="stickerLineOpen" x="-6%" y="-4%" width="112%" height="108%" color-interpolation-filters="sRGB">
-    <feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="3" intercept="-0.3"/></feComponentTransfer>
-    <feMorphology in="a" operator="dilate" radius="7" result="d"/>
-    <!-- Aoi swimsuits: open narrow pockets (hair vs neck) so the background shows there and only a thin rim hugs her edge -->
-    <feMorphology in="d" operator="erode" radius="7" result="c"/><feComposite in="c" in2="a" operator="out" result="p"/>
-    <feMorphology in="p" operator="erode" radius="2" result="pe"/><feMorphology in="pe" operator="dilate" radius="11" result="x0"/>
-    <feMorphology in="a" operator="dilate" radius="2" result="r2"/><feComposite in="x0" in2="r2" operator="out" result="x"/>
-    <feComposite in="d" in2="x" operator="out" result="w"/>
-    <feMorphology in="w" operator="erode" radius="3" result="we"/><feMorphology in="we" operator="dilate" radius="3" result="wo"/>
-    <feComposite in="wo" in2="r2" operator="over" result="w2"/>
-    <feGaussianBlur in="w2" stdDeviation="1.4" result="db"/>
-    <feComponentTransfer in="db" result="ds"><feFuncA type="linear" slope="4" intercept="-1.6"/></feComponentTransfer>
-    <feFlood flood-color="#ffffff" result="wc"/><feComposite in="wc" in2="ds" operator="in" result="white"/>
-    <feGaussianBlur in="ds" stdDeviation="6" result="sb"/><feOffset in="sb" dx="4" dy="7" result="so"/>
-    <feFlood flood-color="#3a1f33" flood-opacity="0.32" result="sc"/><feComposite in="sc" in2="so" operator="in" result="shadow"/>
-    <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
 </defs></svg>
 <div id="loading" role="status" aria-live="polite">
   <div class="rd-load" aria-hidden="true"><div class="rd"></div><div class="rd-bar"><i class="rd-fill" id="ldFill"></i></div></div>
