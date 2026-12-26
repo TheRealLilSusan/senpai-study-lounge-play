@@ -458,7 +458,7 @@ function rinItem(id = S.rinOutfit) { return [...RIN_WEAR, ...RIN_MAJOR].find(x =
 // 'sad' (Dec 19) only exists as a Gemini overlay; outfits drawn one sprite per expression fall back to their pout file
 const exprKey = () => { const e = currentExpr === 'sad' ? 'pout' : currentExpr; return EXPRESSIONS[e] ? e : 'smug'; };
 function spriteSrc() { if (spriteOverride) return spriteOverride; const sw = (id, base) => { const e = exprKey(); return e === 'smug' ? base : `sprites/${id}-${e}.webp`; }; /* swim R: smug is the base sprite (artifact file cap) */ const ex = (g, src) => src === TUTORS[g].sprite ? `${g}/expr/${g}-${exprKey()}.webp` : src; // default look: one full Grok sprite per expression
-  if (isMio()) { const m = mioItem().id || S.mioOutfit || ''; return typeof GEM_FACES !== 'undefined' && GEM_FACES[m || 'mio-base'] ? ((m || 'mio-base') === 'mio-base' ? 'mio/mio-stand.webp' /* default outfit keeps her standing pose */ : mioItem().sprite) /* Gemini faces: one cleaned base sprite + GEM_FACES patch */ : /^mio-swim-a[1-4]$/.test(m) ? sw(m, mioItem().sprite) : /^mio-major-(medical|tech|science|campus)$/.test(m) ? /* face-swapped Grok sprite per expression */ `sprites/${m}-${exprKey()}.webp` : ex('mio', mioItem().sprite); } if (!isAoi()) { const r = rinItem().id || S.rinOutfit || ''; return typeof GEM_FACES !== 'undefined' && GEM_FACES[r || 'rin-base'] ? rinItem().sprite /* Gemini faces: one cleaned base sprite + GEM_FACES patch */ : /^rin-swim-a[1-4]$/.test(r) ? sw(r, rinItem().sprite) : /^rin-major-(medical|tech|science|campus)$/.test(r) ? /* face-swapped Grok sprite per expression */ `sprites/${r}-${exprKey()}.webp` : ex('rin', rinItem().sprite); } const o = outfitObj(); if (/^swim-(a[1-5]|b[1-5]|ur1)$/.test(o.id)) return poseIdx % (AOI_POSES[o.id] || 1) ? o.sprite.replace(/\.webp$/, `-p${poseIdx % AOI_POSES[o.id] + 1}.webp`) : o.sprite; /* Gemini faces: one cleaned base sprite + GEM_FACES patch */ if (o.id === 'major-medical') { /* Gemini re-render: 4 faces; impressed/laughing borrow explaining, wink/smug keep the sprite's own */ const e = { impressed: 'explaining', laughing: 'explaining' }[currentExpr] || currentExpr; return ['explaining', 'blush', 'pout', 'thinking'].includes(e) ? `sprites/aoi-major-medical-${e}.webp` : o.sprite; } if (/^(cozy|weekend|yukata|winter)$/.test(o.id)) return /* per-expression Grok sprites */ `sprites/aoi-${o.id}-${exprKey()}.webp`; return o.sprite || EXPRESSIONS[currentExpr] || EXPRESSIONS.smug; }
+  if (isMio()) { const m = mioItem().id || S.mioOutfit || ''; return typeof GEM_FACES !== 'undefined' && GEM_FACES[m || 'mio-base'] ? ((m || 'mio-base') === 'mio-base' ? 'mio/mio-stand.webp' /* default outfit keeps her standing pose */ : mioItem().sprite) /* Gemini faces: one cleaned base sprite + GEM_FACES patch */ : /^mio-swim-a[1-4]$/.test(m) ? sw(m, mioItem().sprite) : /^mio-major-(medical|tech|science|campus)$/.test(m) ? /* face-swapped Grok sprite per expression */ `sprites/${m}-${exprKey()}.webp` : ex('mio', mioItem().sprite); } if (!isAoi()) { const r = rinItem().id || S.rinOutfit || ''; return typeof GEM_FACES !== 'undefined' && GEM_FACES[r || 'rin-base'] ? rinItem().sprite /* Gemini faces: one cleaned base sprite + GEM_FACES patch */ : /^rin-swim-a[1-4]$/.test(r) ? sw(r, rinItem().sprite) : /^rin-major-(medical|tech|science|campus)$/.test(r) ? /* face-swapped Grok sprite per expression */ `sprites/${r}-${exprKey()}.webp` : ex('rin', rinItem().sprite); } const o = outfitObj(); if (/^swim-(a[1-5]|b[1-5]|ur1)$/.test(o.id)) return poseIdx % (AOI_POSES[o.id] || 1) && poseOutfit === o.id /* a new outfit always starts in pose 1 */ ? o.sprite.replace(/\.webp$/, `-p${poseIdx % AOI_POSES[o.id] + 1}.webp`) : o.sprite; /* Gemini faces: one cleaned base sprite + GEM_FACES patch */ if (o.id === 'major-medical') { /* Gemini re-render: 4 faces; impressed/laughing borrow explaining, wink/smug keep the sprite's own */ const e = { impressed: 'explaining', laughing: 'explaining' }[currentExpr] || currentExpr; return ['explaining', 'blush', 'pout', 'thinking'].includes(e) ? `sprites/aoi-major-medical-${e}.webp` : o.sprite; } if (/^(cozy|weekend|yukata|winter)$/.test(o.id)) return /* per-expression Grok sprites */ `sprites/aoi-${o.id}-${exprKey()}.webp`; return o.sprite || EXPRESSIONS[currentExpr] || EXPRESSIONS.smug; }
 // two stacked images so expression and outfit changes crossfade instead of snapping.
 // Outfits without their own expression art get her face from the teacher sprites, laid on top (faces/*.webp + FACE_MAP).
 const EXPR_FACE = { impressed: 'explaining', laughing: 'wink' };
@@ -523,6 +523,7 @@ function nod(amp = 5) { nodAt = performance.now(); nodAmp = amp; }
 const decoded = (el) => (el.decode ? el.decode().catch(() => {}) : Promise.resolve());
 const outfitKey = () => spriteOverride ? 'x:' + spriteOverride : isMio() ? 'mio:' + S.mioOutfit : isAoi() ? 'aoi:' + S.outfit : 'rin:' + S.rinOutfit;
 async function renderSprite() {
+  if (isAoi() && !spriteOverride && poseOutfit !== S.outfit && typeof restartPoses === 'function') restartPoses(); // a new outfit starts in pose 1 with a fresh 20-35 s timer
   const src = spriteSrc(), tok = ++spriteTok, front = $(spriteFront);
   document.body.dataset.outfit = spriteOverride || !isAoi() ? '' : S.outfit;
   const face = !spriteOverride && (!isAoi() || outfitObj().sprite) ? faceFor(isAoi() ? S.outfit : S.rinOutfit, currentExpr) : null, key = src + '|' + (face ? face.src : '');
@@ -584,8 +585,12 @@ async function renderSprite() {
 }
 // Dec 24: swimsuits with extra poses (sprites/<id>-p2.webp, -p3.webp; same head so faces and eyes line up). She changes pose every 20-35 s.
 const AOI_POSES = Object.fromEntries('a1 a2 a3 a4 a5 b1 b2 b3 b4 b5 ur1'.split(' ').map(k => ['swim-' + k, 3])) /* Dec 26: poses 2-3 are arm-only edits on the shared gold-UR body (same head, same face box) */;
-let poseIdx = 0;
-(function poseLoop() { setTimeout(() => { if (isAoi() && !spriteOverride && AOI_POSES[S.outfit] && !document.hidden) { poseIdx = (poseIdx % AOI_POSES[S.outfit]) + 1 + Math.floor(Math.random() * (AOI_POSES[S.outfit] - 1)); renderSprite(); } poseLoop(); }, 20000 + Math.random() * 15000); })();
+var poseIdx = 0, poseOutfit = '';
+var poseTimer = 0;
+function poseTick() { if (isAoi() && !spriteOverride && AOI_POSES[S.outfit] && !document.hidden && poseOutfit === S.outfit) { poseIdx = (poseIdx % AOI_POSES[S.outfit]) + 1 + Math.floor(Math.random() * (AOI_POSES[S.outfit] - 1)); renderSprite(); } schedulePose(); }
+function schedulePose() { clearTimeout(poseTimer); poseTimer = setTimeout(poseTick, 20000 + Math.random() * 15000); }
+function restartPoses() { poseOutfit = S.outfit; poseIdx = 0; schedulePose(); }
+schedulePose();
 function setExpr(e) { if (!EXPRESSIONS[e]) return; currentExpr = e; renderSprite(); }
 function shy() {
   const w = $('charWrap'); w.classList.remove('shy'); void w.offsetWidth; w.classList.add('shy');
@@ -648,7 +653,7 @@ function showLife(col) { // 4 = eyes closed, 5 = mouth open, -1 = nothing
   const c = col < 0 ? null : lifeCell(col);
   if (!c) { lifeEl.style.opacity = 0; return; }
   if (lifeKey !== c.src) { placeFace(lifeEl, c); lifeKey = c.src; }
-  lifeEl.style.zIndex = zTop + 1; lifeEl.style.opacity = 1;
+  lifeEl.style.zIndex = zTop + 6; lifeEl.style.opacity = 1; // above the eye-follow layer (zTop + 5), as before
 }
 function lifeTick() {
   const now = performance.now();

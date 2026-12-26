@@ -15,18 +15,18 @@
   function frame(t) {
     requestAnimationFrame(frame);
     const dt = Math.min((t - last) / 1000, 0.1); last = t;
-    const front = $(spriteFront), src = front && front.getAttribute('src');
+    const front = $(spriteFront), src = front && front.getAttribute('src'), base = (u) => u && u.replace(/-p\d\.webp$/, '.webp'); // poses share one head and one strip
     const d = src && (EYE_DATA[src] || EYE_DATA[src.replace(/-p\d\.webp$/, '.webp')]);
-    const on = d && isAoi() && !spriteOverride && currentExpr === 'smug' && src === spriteSrc() && !reduceMotion.matches && !document.body.classList.contains('on-title');
+    const on = d && isAoi() && !spriteOverride && currentExpr === 'smug' && base(src) === base(spriteSrc()) && !reduceMotion.matches && !document.body.classList.contains('on-title');
     if (!on) { if (el) el.style.opacity = 0; key = ''; return; }
     if (!el) { const f = $('faceImg'); if (!f) return; make(f.parentNode); }
-    if (key !== src) { // new sprite: place the strip, wait for any blend to finish before showing
-      key = src; since = t; const url = `url("eyes/${src.split('/').pop().replace(/-p\d\.webp$/, '.webp')}")`; // poses share the base strip (same head)
+    if (key !== base(src)) { // new sprite: place the strip, wait for any blend to finish before showing
+      key = base(src); since = t; const url = `url("eyes/${src.split('/').pop().replace(/-p\d\.webp$/, '.webp')}")`; // poses share the base strip (same head)
       el.style.left = d[0] / 12.8 + '%'; el.style.top = d[1] / 16.4 + '%'; el.style.width = d[2] / 12.8 + '%'; el.style.height = d[3] / 16.4 + '%';
       el.querySelectorAll('div').forEach((c) => { if (c !== el._m) c.style.backgroundImage = url; });
       el._m.style.webkitMaskImage = el._m.style.maskImage = url; x = y = tx = ty = 0;
     }
-    el.style.zIndex = zTop; el.style.opacity = t - since > 260 ? 1 : 0;
+    el.style.zIndex = zTop + 5; el.style.opacity = t - since > 260 ? 1 : 0; // zTop + 5: stays above a body image brought up in the same frame (pose cut)
     // where to look: at the cursor while it moves, otherwise an occasional idle glance (mostly back at you)
     const r = el.getBoundingClientRect();
     if (mx != null && t - moved < 2500) {
