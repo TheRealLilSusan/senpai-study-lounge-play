@@ -968,6 +968,10 @@ body.sticker #charImg,body.sticker #charImg2{filter:url(#stickerLine)}
 body.sticker.t-sunset #charImg,body.sticker.t-sunset #charImg2{filter:url(#stickerLine) brightness(1.02) saturate(1.06) sepia(.08)}
 body.sticker.t-night #charImg,body.sticker.t-night #charImg2{filter:url(#stickerLine) brightness(.86) saturate(.92)}
 body.sticker.storming #charImg,body.sticker.storming #charImg2{filter:url(#stickerLine) brightness(.78) saturate(.85) hue-rotate(-6deg)}
+body.sticker[data-outfit^="swim-"] #charImg,body.sticker[data-outfit^="swim-"] #charImg2{filter:url(#stickerLineOpen)}
+body.sticker.t-sunset[data-outfit^="swim-"] #charImg,body.sticker.t-sunset[data-outfit^="swim-"] #charImg2{filter:url(#stickerLineOpen) brightness(1.02) saturate(1.06) sepia(.08)}
+body.sticker.t-night[data-outfit^="swim-"] #charImg,body.sticker.t-night[data-outfit^="swim-"] #charImg2{filter:url(#stickerLineOpen) brightness(.86) saturate(.92)}
+body.sticker.storming[data-outfit^="swim-"] #charImg,body.sticker.storming[data-outfit^="swim-"] #charImg2{filter:url(#stickerLineOpen) brightness(.78) saturate(.85) hue-rotate(-6deg)}
 .range select{flex:1;min-height:38px;border-radius:10px;border:2px solid #f3c6d8;background:#fff;color:#3a2a3a;font:700 14px 'M PLUS Rounded 1c',sans-serif;padding:0 8px}
 /* v13: UR rarity (above SSR) — prismatic white-gold */
 .item.rare.r-UR{border-color:#ffb3ec;box-shadow:0 4px 0 #e78ad0,0 0 22px rgba(255,122,217,.45)}
